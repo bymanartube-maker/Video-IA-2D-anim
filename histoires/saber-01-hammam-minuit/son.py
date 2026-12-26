@@ -1,4 +1,4 @@
-# Son de l'hadj 02 (synthèse + voix) : python3 son.py sortie.wav bus.npy
+# Son de Saber 01 (synthèse + voix) : python3 son.py sortie.wav bus.npy
 import sys
 from montage import vers, FIN
 D9 = FIN; src = open('../_test-baston/son.py').read(); exec(src[:src.index('# musique')].replace('D = 31.2', f'D = {D9}')); exec(src[src.index('def crac('):src.index('crac(.13')]); rz = np.random.default_rng(3); exec(src[src.index('def eclairs('):src.index('eclairs(14.0')])
@@ -67,13 +67,15 @@ def ding(a, g=.2): x = u(1.); pose(sum(np.sin(2 * np.pi * f * x) * np.exp(-x * q
 def goutter(a, b, g=.14, e=.6):
     t0 = a
     while t0 < b: goutte(t0, g * rng.uniform(.5, 1.2)); t0 += rng.exponential(e) + .12
+def sonne(a, d=.42, g=.3): x = u(d); pose((np.sin(2 * np.pi * 988 * x) * (x % .09 < .045) + np.sin(2 * np.pi * 1319 * x) * (x % .09 >= .045)) * np.minimum(1, x / .01) * np.minimum(1, (d - x) / .03), a, g)      # sonnerie de téléphone
+def grille(a, d=.3, g=.25): x = u(d); pose(np.sign(np.sin(2 * np.pi * 110 * x)) * (rng.standard_normal(len(x)) > .2) * np.exp(-x * 5), a, g)      # téléphone qui grille
 salle = lambda d: br(d, 80, 700)[:int(d * R)] * .06
 N_ = lambda n, at, g=1.18, e=14: dire(voix('n%d' % n), at, g, e)
 # --- ACCROCHE : le massage
 ambiance(0, 5.2, salle); goutter(0, 5.2); N_(1, .10); [(pose(br(.14, 200, 2400) * np.sin(np.pi * u(.14) / .14) ** 2, a, .5), os_(a + .04, .22)) for a in np.arange(.15, 3.0, .29)]; pose(voix('r3', .3, 1.6, .3), 1.6, .13); pschit(.02, 1.2, .16)
 H(1, 3.16); [os_(a, .35) for a in (3.2, 3.62, 4.05, 4.5, 4.85)]
 # --- LA RUE, LA SALLE
-ambiance(5.2, 7.4, vent); N_(2, 5.3); pas(5.3, 9.2, .5, .26); [tch(a, .4) for a in (5.4, 6.4, 7.6, 8.6)]; pose(voix('r3', .1, .6, .3), 6.6, .07); pschit(7.4, 1.6, .18); ambiance(7.4, 17.3, salle); goutter(7.4, 17.3, .13); nappe(7.3, 9.3, (50, 57, 62), .05)
+ambiance(5.2, 7.4, vent); N_(2, 5.3); pas(5.3, 9.2, .5, .26); pose(voix('r3', .1, .6, .3), 6.6, .07); pschit(7.4, 1.6, .18); ambiance(7.4, 17.3, salle); goutter(7.4, 17.3, .13); nappe(7.3, 9.3, (50, 57, 62), .05)
 H(2, 9.36)
 # --- LES PIEDS
 [pose(br(.18, 300, 2600) * np.sin(np.pi * u(.18) / .18) ** 2, a, .32) for a in np.arange(11.9, 15.0, .52)]; N_(3, 13.33, 1.2); nappe(13.2, 15.1, (38, 39, 45), .10); battement(13.4, .7); battement(14.1, .8); [pose(boum(210, .07, 40) + .4 * br(.07, 900, 5000) * np.exp(-u(.07) * 60), a, .9) for a in (14.12, 14.30)]; pose(gong(75, .7), 14.1, .12)
@@ -91,7 +93,7 @@ for j in range(5):
     a = 33.8 + .62 * j; frotte(a, min(a + .40, 36.45)); (a + .42 < 36.4) and (ding(a + .38, .16), fouet(a + .52, .7, .28))
 [goutte(a, .2) for a in np.arange(33.9, 36.4, .17)]
 # --- LE SAVON
-H(8, 36.55, 1.35, 13); battement(36.6); cogne(36.72, 40, 1.2); aura_(36.9, 38.0); montee(36.9, 1.05, .5, 60, 1400); pose(gong(45, .9), 36.75, .25)
+H(8, 36.69, 1.35, 13); battement(36.6); cogne(36.72, 40, 1.2); aura_(36.9, 38.0); montee(36.9, 1.05, .5, 60, 1400); pose(gong(45, .9), 36.75, .25)
 cogne(37.95, 28, 2.6); pose(gong(57, .9), 37.96, .4); pschit(37.96, 1.4, .3); [pose(verre_note()[:int(.5 * R)], 38.5 + .17 * k, .07) for k in range(2)]; [frappe(a, 60, .8) for a in (38.50, 38.67)]; [goutte(a, .22) for a in np.arange(38.0, 42.3, .13)]
 N_(7, 39.85, 1.3); [glisse(a, .22 if k % 2 else .28) for k, a in enumerate(np.arange(39.82, 41.9, .29))]
 # --- LE MAITRE
@@ -99,17 +101,17 @@ ambiance(42.4, 66.9, feu); montee(42.0, .5, .3); cogne(42.70, 32, 2.6); debris(4
 H(9, 44.58, 1.28, 15); pose(voix('r3', .2, 1.0, .3), 45.4, .10)
 pose(rev(voix('b2', 0, .8, .2), .8, .2), 46.8, .55); N_(8, 46.85, 1.3); bullet(46.9, .7, .4); plouf(47.65, 1.5); coule(47.5, 52.3, .20); pschit(47.68, 2.2, .5)
 H(10, 49.25, 1.42, 16); [goutte(a, .16) for a in np.arange(49.4, 52.2, .21)]
-goutter(52.4, 56.6, .30, .28); pose(boum(60, .5, 8), 52.42, .7); N_(9, 52.5, 1.25); [battement(a, .7) for a in (53.1, 53.8)]
+goutter(52.4, 56.6, .30, .28); pose(boum(60, .5, 8), 52.42, .7); N_(9, 52.5, 1.25); [battement(a, .7) for a in (53.1, 53.8)]; [grille(a, .22, .10) for a in (52.45, 54.25)]
 H(11, 54.55, 1.3, 15); montee(55.1, 1.5, .45, 50, 800); aura_(55.2, 59.1, .11); eclairs(55.6, 56.7, 10, .2); cogne(55.6, 38, 1.4)
-N_(10, 56.78, 1.28); fouet(57.0, .8); pschit(57.1, 1.8, .40); eclairs(57.1, 59.0, 12, .18); pose(gong(62, .8), 57.12, .22)
-# --- LA CLAQUETTE
-H(12, 59.15, 1.32, 14); aura_(59.1, 63.4, .14); cogne(59.7, 36, 1.3); montee(59.6, 1.0, .5, 60, 900); eclairs(59.2, 60.5, 10, .2); pose(gong(45, .9), 59.9, .2)
+N_(10, 56.78, 1.28); grille(57.05, .4, .14); fouet(57.0, .8); pschit(57.1, 1.8, .40); eclairs(57.1, 59.0, 12, .18); pose(gong(62, .8), 57.12, .22)
+# --- LE TÉLÉPHONE GÉANT
+H(12, 59.15, 1.32, 14); sonne(60.28, .34, .22); aura_(59.1, 63.4, .14); cogne(59.7, 36, 1.3); montee(59.6, 1.0, .5, 60, 900); eclairs(59.2, 60.5, 10, .2); pose(gong(45, .9), 59.9, .2)
 dire(rev(voix('h13'), 1.1, .20), 60.68, 1.5, 11); [cogne(60.75 + .3 * k, 44 - 3 * k, .8 + .1 * k) for k in range(6)]; montee(60.8, 1.8, .6, 80, 2400); eclairs(60.6, 63.3, 22, .22); fouet(63.05, 1.1, .5)
 pose(br(.03, 1500, 9000), 63.21, 1.3); pose(br(.10, 900, 9000) * np.exp(-u(.10) * 34), 63.22, 2.2); frappe(63.22, 32, 3.0); plouf(63.22, 1.3); pose(boum(26, 1.4, 2.6), 63.22, 2.); pose(gong(38, .9), 63.23, .6); pose(boum(56, .5, 7) + .5 * gong(38, .5), 63.52, 1.4)
 cogne(64.0, 34, 2.0); fouet(64.2, 1., .4); pose(rev(voix('r1', .1, 1.1, .3), 1., .3), 64.05, .5); debris(64.3, 16, .6); N_(11, 64.1, 1.3, 13); cogne(64.72, 46, 2.2); pose(gong(50, .9), 64.73, .45); pschit(64.75, 1.4, .35); debris(64.8, 8, .4)
 # --- LA NOTE
 ambiance(66.9, 75, lambda d: salle(d) * .8); H(14, 66.96); fouet(68.2, .4); ding(68.42, .22); [pose(boum(240, .04, 60), a, .22) for a in np.arange(69.15, 69.8, .085)]
-[pose(br(.26, 500, 5000) * np.sin(np.pi * u(.26) / .26) ** 2, a, .16) for a in np.arange(69.85, 72.8, .45)]; [pose(br(.13, 700, 6500) * np.sin(np.pi * u(.13) / .13) ** 2, a, .22) for a in np.arange(73.2, 74.85, .21)]; pas(69.9, 72.8, .5); [tch(a, .4) for a in (70.1, 71.1, 72.1)]; N_(12, 69.92, 1.25); H(15, 72.95, 1.32, 15); cogne(74.88, 40, 1.2)
+[pose(br(.26, 500, 5000) * np.sin(np.pi * u(.26) / .26) ** 2, a, .16) for a in np.arange(69.85, 72.8, .45)]; [pose(br(.13, 700, 6500) * np.sin(np.pi * u(.13) / .13) ** 2, a, .22) for a in np.arange(73.2, 74.85, .21)]; pas(69.9, 72.8, .5); N_(12, 69.92, 1.25); H(15, 72.95, 1.32, 15); cogne(74.88, 40, 1.2)
 M = np.tanh(M * 1.05); B = mixe(M, V, K); X = limite((B + V) * 1.35); X[-3000:] *= np.linspace(1, 0, 3000)
 if len(sys.argv) > 2: np.save(sys.argv[2], np.stack([B, V, K])[:, ::4].astype(np.float32))
 w = wave.open(sys.argv[1], 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(R); w.writeframes((X * 32767).astype(np.int16).tobytes())

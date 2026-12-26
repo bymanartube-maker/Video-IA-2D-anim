@@ -1,4 +1,4 @@
-# Hadj 02. Musique originale façon anime, calée sur le montage (temps en secondes de la vidéo finale).
+# Saber 01. Musique originale façon anime, calée sur le montage (temps en secondes de la vidéo finale).
 # python3 musique.py sons.wav bus.npy sortie.wav   (sons.wav, bus.npy : sorties de son.py)
 # Il faut : fluidsynth + fluid-soundfont-gm (FluidR3, licence MIT), pip install mido
 from montage import vers as VERS, FIN

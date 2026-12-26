@@ -1,3 +1,3 @@
-# L'Hadj, ép. 02 : Le hammam de minuit (75 s)
-Papi se fait masser par un jnoun… et lui met une étoile. Pieds de chèvre du masseur, vapeur qui devient jnouns, dragon d'eau sorti d'un seau, gant de crin qui « nettoie » les jnouns, extension du territoire « Savon di Marseille », maître de la chaudière, chachiya mouillée, claquette mouillée géante. Textes et temps exacts : `sous_titres.py`.
-Fabrication : `son.py` → `musique.py` → mixage, `sous_titres.py` (ASS), scène `scene3d.js` (décor `engine3d/zk3d_hammam.js`), `miniature.js`.
+# Saber, ép. 01 : Le hammam de minuit (75 s)
+Copie de L'Hadj ép. 02 avec Saber. Changements : téléphone à la place de la canne, de la chachiya et de la claquette. Le maître de la chaudière mouille son téléphone en plein appel ; coup final : téléphone géant « APPEL MANQUÉ ». Textes et temps exacts : `sous_titres.py`.
+Fabrication : `son.py` → `musique.py` → mixage (`outils/mixer.sh`), `sous_titres.py` (ASS), scène `scene3d.js` (décor `engine3d/zk3d_hammam.js`, héros `engine3d/zk3d_saber.js`), `miniature.js`.
