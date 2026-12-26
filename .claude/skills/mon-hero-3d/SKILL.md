@@ -20,7 +20,7 @@ Les histoires nouvelles (partie 2) viennent ensuite, avec le même niveau d'exig
 ## 0. Début de session
 0. Si `engine3d/` manque, le projet est sur la branche `claude/tiktok-video-analysis-1kfp7o` : la récupérer (`git fetch origin` puis partir de cette branche).
 1. `bash outils/installer.sh`
-2. Voix : il faut un accès réseau à `api.elevenlabs.io` et la clé **de la personne** (son propre compte). La demander avec le formulaire sécurisé (`request_credential`, hôte `api.elevenlabs.io`, en-tête `xi-api-key`), jamais dans la discussion. `parole.py` lit un fichier : y mettre une valeur factice, hors du projet, le proxy la remplace. Aucune clé dans le dépôt.
+2. Voix : il faut la clé ElevenLabs **de la personne** (son propre compte). La demander avec le formulaire sécurisé (`request_credential`, hôte `api.elevenlabs.io`, en-tête `xi-api-key`), jamais dans la discussion ; l’enregistrer ouvre aussi l’accès au site. `parole.py` lit un fichier : y mettre une valeur factice, hors du projet, le proxy la remplace. Aucune clé dans le dépôt.
 3. Travailler sur une branche à elle, enregistrer (commit + push) après chaque étape : la machine est effacée quand la session dort.
 
 ## 1. Le héros (une seule fois)
