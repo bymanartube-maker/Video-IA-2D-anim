@@ -6,7 +6,7 @@ import sys, json, re, base64, subprocess, urllib.request, unicodedata
 import numpy as np
 R = 44100
 # mots qui ne se lisent pas comme ils s'écrivent (sons séparés par des espaces)
-MOTS = {'wesh': 'ou è ch', 'est': 'è', 'et': 'é', 'les': 'l é', 'des': 'd é', 'mes': 'm é', 'tes': 't é', 'ses': 's é', 'ces': 's é', 'eu': 'u', 'monsieur': 'm e s i eu', 'bismillah': 'b i s m i l a', 'marhba': 'm a r b a',
+MOTS = {'c': 's', 'es': 'è', 'hein': 'in', 'oh': 'o', 'mec': 'm è c', 'mif': 'm i f', 'blase': 'b l a z', 'cent': 's an', 'mat': 'm a t', 'wesh': 'ou è ch', 'est': 'è', 'et': 'é', 'les': 'l é', 'des': 'd é', 'mes': 'm é', 'tes': 't é', 'ses': 's é', 'ces': 's é', 'eu': 'u', 'monsieur': 'm e s i eu', 'bismillah': 'b i s m i l a', 'marhba': 'm a r b a',
         'zeyro': 'z é r o', 'fils': 'f i s', 'femme': 'f a m', 'dot': 'd o t', 'couscous': 'c ou s c ou s', 'jnoun': 'j n ou n', 'jnouns': 'j n ou n', 'sud': 's u d', 'tous': 't ou s', 'plus': 'p l u', 'a': 'a', 'y': 'i', 'trois': 't r ou a', 'suna': 's ou n a', 'arashi': 'a r a ch i', 'mariage': 'm a r i a j', 'demande': 'd e m an d', 'quelqu': 'c è l c'}
 REGLES = [('eau', 'ô'), ('oin', 'ou in'), ('ien(?![n])', 'i in'), ('aill', 'a i'), ('eill|eil', 'è i'), ('ouill', 'ou i'), ('ill', 'i i'), ('tion', 's i on'), ('oi', 'ou a'), ('ou|oû|où', 'ou'), ('au|ô', 'ô'), ('ain|ein|aim', 'in'), ('ai|ei|ê|è|ë', 'è'),
           ('(an|am|en|em)(?![aeiouyéèêhnm])', 'an'), ('(on|om)(?![aeiouyéèêhnm])', 'on'), ('(in|im|un|um|yn)(?![aeiouyéèêhnm])', 'in'), ('œu|eu', 'eu'), ('ch|sh', 'ch'), ('gn', 'n'), ('ph', 'f'), ('qu|q', 'c'), ('gu(?=[eiyéè])', 'c'), ('g(?=[eiyéè])', 'j'), ('c(?=[eiyéè])|ç', 's'), ('(?<=[aeiouyéè])s(?=[aeiouyéè])', 'z'),
