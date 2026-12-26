@@ -38,7 +38,7 @@ def coupe(x, seuil=.018, garde=.05, blanc=.07):  # retire le silence des bords e
     return np.concatenate(out), lambda t: float(np.interp(t, X, Y))
 EQ = 'highpass=f=60,equalizer=f=300:t=q:w=1:g=-3,equalizer=f=2700:t=q:w=1:g=4.5,highshelf=f=8000:g=3,deesser=i=.35,acompressor=threshold=-20dB:ratio=3.2:attack=4:release=90:makeup=4dB,alimiter=limit=.9'
 def fait(cle, dos, nom, voix, texte, vit=1., langue='fr'):
-    q = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{voix}/with-timestamps?output_format=mp3_44100_192', data=json.dumps({'text': texte, 'model_id': 'eleven_v4', 'language_code': langue}).encode(), headers={'xi-api-key': cle, 'Content-Type': 'application/json'})
+    q = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{voix}/with-timestamps?output_format=mp3_44100_192', data=json.dumps({'text': texte, 'model_id': 'eleven_v4', **({'language_code': langue} if langue != 'libre' else {'voice_settings': {'stability': .3}})}).encode(), headers={'xi-api-key': cle, 'Content-Type': 'application/json'})
     d = json.load(urllib.request.urlopen(q, timeout=90)); open(f'{dos}/{nom}.mp3', 'wb').write(base64.b64decode(d['audio_base64'])); json.dump({'texte': texte, **d['alignment']}, open(f'{dos}/{nom}.lettres.json', 'w')); return bouche(dos, nom, vit)
 def bouche(dos, nom, vit=1.):
     A = json.load(open(f'{dos}/{nom}.lettres.json')); C, D, F = A['characters'], A['character_start_times_seconds'], A['character_end_times_seconds']; x, vers = coupe(lit(f'{dos}/{nom}.mp3')); mots, cur, dedans = [], [], 0
