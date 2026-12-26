@@ -9,7 +9,16 @@ La personne n'est pas développeuse et utilise souvent un téléphone. Parler fr
 
 **Modèle à copier : `histoires/hadj-02-hammam-minuit/`** (le plus récent), puis `histoires/hadj-01-mariage-jnouns/`. Lire leurs fichiers avant d'écrire quoi que ce soit : c'est eux qui fixent la qualité à atteindre.
 
+## Règle n°1 : le même rendu final que L'Hadj, seul le héros change
+Images témoins : `reference/qualite-attendue.jpg`. **La première vidéo de chaque personne est une copie conforme d'un épisode existant** : copier `histoires/hadj-02-hammam-minuit/` en entier et garder tels quels moteur, décor, lumières, cadrages, effets, rythme, bruitages, musique, style des sous-titres et réglages de rendu (`Q="ss=2&ms=4"`, 1080×1920). Ne changer que :
+1. l'import du héros en tête de `scene3d.js` (et son accessoire) ;
+2. la voix et les répliques du héros, avec leurs temps ;
+3. la miniature (nom, titre).
+Garder la taille et les longueurs de bras et de jambes de L'Hadj : les poses et les caméras sont réglées dessus, sinon les mains traversent les objets. Avant le rendu, faire la même planche (mêmes temps) avec L'Hadj et avec le nouveau héros, les comparer côte à côte et corriger tout ce qui est moins beau. Ne jamais simplifier le moteur, baisser la qualité ou repartir de zéro pour aller plus vite.
+Les histoires nouvelles (partie 2) viennent ensuite, avec le même niveau d'exigence.
+
 ## 0. Début de session
+0. Si `engine3d/` manque, le projet est sur la branche `claude/tiktok-video-analysis-1kfp7o` : la récupérer (`git fetch origin` puis partir de cette branche).
 1. `bash outils/installer.sh`
 2. Voix : il faut un accès réseau à `api.elevenlabs.io` et la clé **de la personne** (son propre compte). La demander avec le formulaire sécurisé (`request_credential`, hôte `api.elevenlabs.io`, en-tête `xi-api-key`), jamais dans la discussion. `parole.py` lit un fichier : y mettre une valeur factice, hors du projet, le proxy la remplace. Aucune clé dans le dépôt.
 3. Travailler sur une branche à elle, enregistrer (commit + push) après chaque étape : la machine est effacée quand la session dort.
