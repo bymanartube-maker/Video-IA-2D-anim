@@ -4,4 +4,4 @@
 3. Kevin : Xgb3SR8idOHy8scGICeJ
 4. Amadou : 8R6pzcy1HIr4WcoApmzw
 
-Ton : `[nonchalant, unbothered, deadpan]`, `[dry, amused]`, `[annoyed]`. Voix retenue : à choisir.
+Ton : `[nonchalant, unbothered, deadpan]`, `[dry, amused]`, `[annoyed]`. **Voix retenue : 2, Mikovista** (4hYlhKO9gzckfpMgfFKJ).
