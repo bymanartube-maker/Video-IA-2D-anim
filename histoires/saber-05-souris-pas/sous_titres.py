@@ -20,7 +20,7 @@ T = [('n', .05, 1.80, 1660, 'Si tu *souris* avant la fin/de cette vidéo…'), (
  ('p', 41.97, 43.45, BAS, 'T’as cassé…/*mes lunettes* ?'), ('p', 49.50, 50.83, 1660, '{\\fs122}*FERME TA BOUCHE !!!*'),
  ('p', 54.32, 56.05, BAS, 'Voilà. Là,/t’es *présentable*.'),
  ('n', 57.68, 59.02, BAS, 'Et toi, t’as tenu/*sans sourire* ?'), ('n', 59.04, 60.35, BAS, 'Dis-le *en commentaire*.'),
- ('p', 64.25, 65.80, 1660, 'Toi aussi…/tu as *souri*.')]
+ ('p', 64.25, 65.80, 1660, 'Je t’ai vu…/*sourire*.')]
 h = lambda s: f'{int(s // 3600)}:{int(s // 60) % 60:02d}:{s % 60:05.2f}'
 FS, PAS = 84, 68   # taille, écart entre les deux lignes (serré)
 def ev(p, a, b, y, x):
