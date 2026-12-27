@@ -10,7 +10,7 @@ async function openPage(browser, port) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: +(process.env.DSF || 1) });
   page.on('pageerror', e => console.log('pageerror', e.message)); page.on('console', m => { if (m.text().startsWith('DBG')) console.log(m.text()); });
   await page.goto(`http://127.0.0.1:${port}/engine3d/page3d.html?story=${story}${process.env.LR ? '&lr=1' : ''}${process.env.Q ? '&' + process.env.Q : ''}`);
-  await page.waitForFunction(() => window.ready, null, { timeout: 120000 });
+  await page.waitForFunction(() => window.ready, null, { timeout: 600000 });
   return page;
 }
 server.listen(0, '127.0.0.1', async () => {
@@ -21,6 +21,9 @@ server.listen(0, '127.0.0.1', async () => {
     const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-vf', HQ ? 'null' : 'scale=540:960', '-c:v', 'libx264', '-crf', HQ ? '14' : '24', '-pix_fmt', 'yuv420p', seg]);
     for (let f = Math.round(a * FPS); f < Math.round(b * FPS); f++) { await page.evaluate(t => window.renderAt(t), f / FPS); const buf = await page.screenshot({ type: 'jpeg', quality: HQ ? 95 : 80 }); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); }
     ff.stdin.end(); await new Promise(r => ff.on('close', r)); console.log('clip ok');
+  } else if (mode === 'suite') {   // suite 1100-1150,1150-1200… : plusieurs morceaux de rendu final à la file dans la même page (un seul démarrage) → build/u/a_b.mp4
+    let erreur = 0; const page = await openPage(browser, port); page.on('pageerror', () => erreur++); for (const m of process.argv[4].split(',')) { const [a, b] = m.split('-').map(Number), O = path.join(storyDir, 'build/u', `${a}_${b}`), t0 = Date.now(); if (fs.existsSync(O + '.mp4')) continue; const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', O + '.tmp.mp4']);
+      for (let f = a; f < b; f++) { await page.evaluate(t => window.renderAt(t), f / FPS); const buf = await page.screenshot({ type: 'jpeg', quality: 95 }); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); } ff.stdin.end(); const code = await new Promise(r => ff.on('close', r)); if (code || erreur) { console.log(m, 'ECHEC'); process.exit(1); } fs.renameSync(O + '.tmp.mp4', O + '.mp4'); console.log(m, 'ok', ((Date.now() - t0) / 1000).toFixed(0) + ' s', new Date().toTimeString().slice(0, 8)); }
   } else if (mode === 'preview') {
     const page = await openPage(browser, port), out = path.join(storyDir, 'build', 'preview'); fs.mkdirSync(out, { recursive: true });
     for (const t of (process.argv[4] || '1').split(',').map(Number)) { await page.evaluate(t => window.renderAt(t), t); await page.screenshot({ path: path.join(out, `t${t.toFixed(2).padStart(6, '0')}.png`) }); }
