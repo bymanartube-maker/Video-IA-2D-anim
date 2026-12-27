@@ -125,7 +125,7 @@ export async function saber(W, P, o = {}) {
   const tc = (a, b, q) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), q).getHexString();
   const api = { ...z, mats: { veste: mV, manches: mM, jogging: mJ }, tete: G, casquette: CAS, tel: TEL, vM: z.vNon,
     coiffe(n) { CAS.visible = n === 'casquette'; BON.visible = n !== 'casquette'; },
-    lunettes(q) { LUN.visible = q >= 0; const u = cl(q); LUN.position.set(0, .079 * u, .017 * u); LUN.scale.setScalar(1 + .05 * u); LUN.rotation.x = -.10 * u; },     // 0 : sur le nez, 1 : relevées sur le bonnet, -1 : retirées
+    LUN, lunettes(q) { LUN.visible = q >= 0; const u = cl(q); LUN.position.set(0, .079 * u, .017 * u); LUN.scale.setScalar(1 + .05 * u); LUN.rotation.x = -.10 * u; },     // 0 : sur le nez, 1 : relevées sur le bonnet, -1 : retirées
     // téléphone libre (ou géant) : centre p et direction d (monde), n : côté écran
     placeTel(p, d, n = [0, 0, 1], e = 1) { const Y = V(...d).normalize(), Zz = V(...n); Zz.addScaledVector(Y, -Zz.dot(Y)).normalize(); TEL.visible = true; TEL.position.set(...p); TEL.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(Y.clone().cross(Zz), Y, Zz)); TEL.scale.setScalar(e); TEL.updateMatrix(); TEL.matrix.premultiply(z.root.matrixWorld.clone().invert()); TEL.matrix.decompose(TEL.position, TEL.quaternion, TEL.scale); },
     enAppel: { p: [-.130, 1.015, .262], c: [-.8, -1, .15], f: [.30, .80, .10], m: [.30, .25, -1], pli: .34 },
