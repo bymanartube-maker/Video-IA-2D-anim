@@ -123,7 +123,7 @@ export async function saber(W, P, o = {}) {
     col.position.copy(R[13].position); col.quaternion.copy(R[13].quaternion).multiply(n0);
   };
   const tc = (a, b, q) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), q).getHexString();
-  const api = { ...z, tete: G, casquette: CAS, tel: TEL, vM: z.vNon,
+  const api = { ...z, mats: { veste: mV, manches: mM, jogging: mJ }, tete: G, casquette: CAS, tel: TEL, vM: z.vNon,
     coiffe(n) { CAS.visible = n === 'casquette'; BON.visible = n !== 'casquette'; },
     lunettes(q) { LUN.visible = q >= 0; const u = cl(q); LUN.position.set(0, .079 * u, .017 * u); LUN.scale.setScalar(1 + .05 * u); LUN.rotation.x = -.10 * u; },     // 0 : sur le nez, 1 : relevées sur le bonnet, -1 : retirées
     // téléphone libre (ou géant) : centre p et direction d (monde), n : côté écran
