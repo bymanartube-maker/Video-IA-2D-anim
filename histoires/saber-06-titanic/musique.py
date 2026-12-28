@@ -1,4 +1,4 @@
-# Saber 05. Musique originale façon anime, calée sur le montage (temps en secondes de la vidéo finale).
+# 60 secondes : Titanic. Musique originale façon anime, calée sur le montage (temps en secondes de la vidéo finale).
 # python3 musique.py sons.wav bus.npy sortie.wav   (sons.wav, bus.npy : sorties de son.py)
 # Il faut : fluidsynth + fluid-soundfont-gm (FluidR3, licence MIT), pip install mido
 from montage import vers as VERS, FIN
@@ -47,22 +47,24 @@ def fete(a, b, inst, v=92, oct=0, basse=1, perc=1, z=0):
 def boite(a, L, v=66, e=.42): [N('vibra', a + e * k, 1.2, m, v) or N('harpe', a + e * k, 1.0, m + 12, v - 14) for k, m in enumerate(L) if m]
 def drone(a, d, v=84): N('celli', a, d, (26, 33), v); N('choeur', a, d, (38, 39), v - 14)
 def grappe(a, d, v=112): N('trem', a, d, (74, 75, 76, 80, 81), v); N('cordes', a, d, (86, 87, 88, 92), v); N('hit', a, .8, (26, 38, 50), 127); N('cuivre', a, d * .8, (38, 39, 44), v); B(a, (KICK, CR), 122)
-drone(0, 3.0, 92); boite(.1, (74, 81, 80, 77, 76, 73, 74), 60); N('trem', 1.0, 2.0, (62, 63), 80); N('trem', 2.1, .9, (74, 75), 92); grappe(3.17, .76)
-[N('pizz', 4.05 + k * .30, .2, m, 96) for k, m in enumerate((62, 57, 58, 54, 57, 50, 57, 62))]; boite(6.5, (74, 81, 80, 77), 54); N('celli', 6.5, 2.0, (38, 45), 66)
-drone(8.6, 2.8, 90); N('trem', 10.0, 1.4, (62, 63, 69), 92); grappe(11.42, .9)
-drone(12.7, 3.8, 94); [N('trem', 13.0 + .4 * k, .5, (62 + 3 * k, 63 + 3 * k), 84 + 5 * k) for k in range(5)]; N('hit', 14.9, .8, (26, 38, 50), 122); N('choeur', 15.2, 1.4, (62, 63, 69), 96)
-[N('pizz', 16.7 + k * .30, .2, m, 98) for k, m in enumerate((62, 57, 58, 54, 57, 50, 57))]
-drone(19.0, 4.9, 98); N('choeur', 19.2, 4.4, (50, 51, 57), 98); [N('taiko', a, .5, 38, 104) for a in (19.35, 20.03, 20.72, 21.6)]; N('cor', 20.4, 2.0, (38, 44), 96); N('trem', 22.5, 1.4, (74, 75), 88)
-# numéro de cirque raté
-def cirque(a, b, v=92, e=.22):
-    for k, x in enumerate(np.arange(a, b, e)):
-        if k % 2 == 0: N('pizz', x, .16, 38 if k % 4 == 0 else 45, v)
-        else: N('pizz', x, .12, (62, 66, 69), v - 12)
-        N('zorna', x, e * .85, (86, 85, 84, 83, 82, 83, 84, 85)[k % 8] - 12, v - 16); N('vibra', x, .2, (86, 85, 84, 83, 82, 83, 84, 85)[k % 8], v - 10)
-cirque(25.4, 27.6); [N('pizz', 29.15 + k * .30, .2, m, 94) for k, m in enumerate((62, 57, 58, 54))]; cirque(30.65, 33.0, 84); B(33.05, (T1,), 112); B(33.17, (T3, KICK), 116); B(33.30, CR, 100)
-[N('piano', 34.75 + .42 * k, .9, m, 84) for k, m in enumerate((74, 73, 72, 69))]; N('celli', 34.75, 1.9, (38, 45, 53), 88)
-drone(36.8, 2.1, 98); N('trem', 36.9, 2.0, (74, 75, 80), 104); N('hit', 39.10, .8, (26, 38, 50), 122); N('choeur', 39.3, .8, (62, 69, 74), 90); N('piano', 40.16, 1.4, (26, 27), 108); drone(41.8, 1.6, 88)
-# le combat
+# valse de salon 1912 (sol mineur), jouée de travers : le thème du steward
+VAL = [(0, 74, 1.5), (1.5, 73, .5), (2, 74, 1), (3, 79, 2), (5, 77, 1), (6, 75, 1.5), (7.5, 74, .5), (8, 72, 1), (9, 74, 3), (12, 70, 1.5), (13.5, 69, .5), (14, 70, 1), (15, 75, 2), (17, 74, 1), (18, 72, 1), (19, 70, 1), (20, 69, 1), (21, 67, 3)]
+def valse(a, b, bt=.30, v=78, faux=0, i='piano'):
+    for q, n0, d in VAL:
+        if a + q * bt < b - .1: N(i, a + q * bt, d * bt * .95, n0 + (1 if faux and rng.random() < .22 * faux else 0), v); N('vibra', a + q * bt, .3, n0 + 12, v - 22)
+    for k, x in enumerate(np.arange(a, b - .1, bt)):
+        c0 = ((43, 58, 62), (43, 58, 62), (48, 60, 63), (43, 58, 62), (39, 58, 63), (39, 58, 63), (50, 60, 66), (43, 58, 62))[k // 3 % 8]
+        N('pizz', x, .2, c0[0] if k % 3 == 0 else c0[1:], v - (6 if k % 3 == 0 else 18))
+drone(0, 3.0, 94); N('trem', .3, 1.6, (62, 63), 84); N('trem', 1.5, 1.45, (74, 75, 80), 100); [N('taiko', a0, .4, 38, 92 + 6 * k) for k, a0 in enumerate((.3, 1.1, 1.8, 2.3, 2.6, 2.8))]; grappe(3.02, .60)
+[N('pizz', 4.0 + k * .28, .2, m, 98) for k, m in enumerate((62, 57, 58, 54, 57, 50, 57, 62))]; [N('pizz', 6.3 + k * .30, .2, m, 92) for k, m in enumerate((62, 57, 58, 54, 57, 50))]; N('hit', 8.22, .5, (38, 50), 100)
+N('choeur', 8.9, 2.8, (55, 62, 67, 70), 96); N('cordes', 8.9, 2.8, (67, 70, 74, 79), 90); N('harpe', 8.95, 1.0, (55, 62, 67), 90); [N('harpe', 9.0 + .10 * k, .8, m, 84) for k, m in enumerate((55, 58, 62, 67, 70, 74, 79, 82))]
+drone(12.3, 2.7, 92); N('hit', 12.42, .8, (26, 38, 50), 122)
+def tic(a, b, e=.5, v=88):
+    for k, x in enumerate(np.arange(a, b, e)): B(x, RIM, v if k % 2 == 0 else v - 20)
+tic(12.95, 32.0); valse(15.1, 20.3, .30, 80, .6); drone(20.4, 2.6, 92); [N('hit', a0, .5, (26, 38, 50), 112) or N('trem', a0, .9, (n0, n0 + 1), 96) for a0, n0 in ((21.39, 66), (22.37, 72))]; valse(23.15, 27.8, .34, 74, 1.0)
+drone(27.9, 4.0, 98); N('choeur', 28.0, 1.9, (50, 51, 57), 96); N('trem', 29.9, 2.0, (62, 63, 69), 98); N('cor', 30.9, 1.0, (38, 44), 104); grappe(32.42, .84)
+[N('piano', 33.5 + .32 * k, .6, m, 82) for k, m in enumerate((62, 61, 60, 57))]
+# la course
 DH, EB, GM, CMI = (50, 57, 62, 66), (51, 58, 63, 67), (43, 55, 58, 62), (48, 55, 60, 63); br_ = .345
 TH = [(0, 81, 1), (1, 79, .5), (1.5, 78, .5), (2, 75, 1), (3, 78, .5), (3.5, 79, .5), (4, 82, 1.5), (5.5, 81, .5), (6, 79, .5), (6.5, 78, .5), (7, 75, 1), (8, 79, .5), (8.5, 81, .5), (9, 82, 1), (10, 86, 1), (11, 84, .5), (11.5, 82, .5), (12, 81, 1), (13, 78, .5), (13.5, 75, .5), (14, 74, 1.8)]
 def rock(T0, n0, n1, v=1., lead=1):
@@ -75,12 +77,9 @@ def rock(T0, n0, n1, v=1., lead=1):
         if q % 4 == 0: N('choeur', a, min(4, n1 - q) * br_, [m + 12 for m in c[1:]], 92 * v); B(a, CR, 108)
         for h in (0, .5): [N(g, a + h * br_, br_ * .47, (c[0] - 12, c[0] - 5, c[0]), 106 * v) for g in ('gtrG', 'gtrD')]; N('basse', a + h * br_, br_ * .45, c[0] - 12, 110); B(a + h * br_, 54, 74)
         B(a, KICK, 112); (q % 2) and B(a, SN, 116); (q % 4 == 2) and B(a + .75 * br_, KICK, 100); (q % 4 == 3) and [B(a + h * br_, T1, 80) for h in (.5, .75)]
-rock(43.5, 0, 11, 1.); N('hit', 45.63, .6, (26, 38, 50), 124); N('hit', 47.18, .6, (26, 38, 50), 124)
-grappe(47.93, .74); [N('taiko', 48.7 + .12 * k, .2, 38, 78 + 5 * k) for k in range(6)]; rock(49.45, 0, 9, 1.05); N('choeur', 49.45, 1.4, (62, 69, 74), 108); N('hit', 52.12, .8, (26, 38, 50), 127)
-[N('piano', 52.85 + .32 * k, .6, m, 80) for k, m in enumerate((62, 61, 60, 57))]
-[N('pizz', 54.25 + k * .30, .2, m, 96) for k, m in enumerate((62, 57, 58, 54, 57, 50, 57))]
-MARCHE = [('pizz', 1.), ('cuatro', .9)]; fete(56.4, 60.3, MARCHE, 90, -12, .9, .7)
-drone(61.4, 4.5, 92); boite(61.3, (74, 81, 80, 77, 76, 73, 74, 75, 73, 70), 62, .45); N('trem', 63.9, 2.0, (62, 63, 69), 92); grappe(66.02, 1.0)
+rock(35.0, 0, 11, 1.); drone(39.05, 3.4, 90); N('trem', 40.9, 1.55, (74, 75), 88); boite(39.4, (74, 81, 80, 77, 76, 73), 56, .5); grappe(42.52, .66)
+rock(43.5, 0, 9, 1.05); N('hit', 45.09, .8, (26, 38, 50), 127); rock(46.9, 4, 13, 1.05); N('hit', 48.28, .5, (38, 50), 110); N('hit', 50.11, 1.0, (26, 38, 50), 127); N('choeur', 48.3, 1.8, (62, 69, 74), 108)
+[N('pizz', 53.0 + k * .28, .2, m, 98) for k, m in enumerate((62, 57, 58, 54, 57, 50, 57, 62))]; valse(55.3, 57.4, .34, 62, .5); drone(57.0, 3.3, 94); N('trem', 57.8, 2.5, (62, 63, 69), 94); boite(57.3, (74, 81, 80, 77, 76, 73), 60, .45); grappe(60.42, 1.0)
 # ---- rendu piste par piste
 d = tempfile.mkdtemp(); n = int(FIN * R)
 def rend(k):
@@ -95,9 +94,9 @@ from concurrent.futures import ThreadPoolExecutor
 P = dict(zip(E, ThreadPoolExecutor(4).map(rend, E))); X = np.zeros((n, 2))
 for k, x in P.items(): a = np.abs(x).max(1); X += x * (G[k] * .16 / (np.sqrt(np.mean(x[a > .02] ** 2)) + 1e-9) * .35 if (a > .02).any() else 0)
 t = np.arange(n) / R
-for a, b in ((3.03, 3.17), (11.30, 11.42), (24.02, 24.95), (33.45, 34.45), (47.84, 47.93), (52.55, 52.85), (65.82, 66.02)): a, b = vers(a), vers(a) + b - a; X *= np.where((t > a) & (t < b), .06, 1)[:, None]      # silences nets
+for a, b in ((2.93, 3.02), (31.95, 32.42), (42.42, 42.52), (50.45, 50.95), (60.2, 60.42)): a, b = vers(a), vers(a) + b - a; X *= np.where((t > a) & (t < b), .06, 1)[:, None]      # silences nets
 # niveau : régulier d'une scène à l'autre, puis baissé sous les voix
-NIV = [(0, .11), (3.0, .12), (3.2, .17), (4.0, .11), (4.2, .08), (8.4, .08), (8.7, .10), (11.3, .10), (11.5, .16), (12.7, .10), (14.8, .12), (16.5, .11), (16.8, .08), (19.0, .13), (23.9, .11), (25.1, .11), (27.7, .09), (30.6, .09), (34.7, .09), (36.8, .12), (39.0, .13), (40.2, .09), (41.8, .09), (43.4, .10), (43.6, .14), (47.7, .14), (48.0, .18), (48.8, .13), (52.4, .14), (52.9, .08), (56.2, .08), (56.5, .10), (57.6, .08), (60.3, .08), (61.4, .10), (64.0, .10), (65.8, .10), (66.05, .18), (67.2, .16)]
+NIV = [(0, .11), (2.9, .13), (3.05, .18), (3.7, .10), (4.0, .08), (8.5, .09), (9.0, .13), (10.1, .09), (12.3, .11), (15.0, .10), (15.2, .08), (20.3, .08), (20.6, .11), (23.1, .08), (27.8, .09), (28.1, .12), (31.9, .13), (32.45, .18), (33.3, .10), (33.5, .07), (34.9, .10), (35.1, .13), (38.9, .12), (39.2, .08), (42.4, .10), (42.55, .18), (43.4, .13), (50.0, .15), (50.4, .10), (51.0, .06), (53.0, .08), (57.0, .08), (58.0, .10), (60.2, .11), (60.45, .18), (62.0, .16)]
 niv = np.interp(t, [vers(a) for a, _ in NIV], [b for _, b in NIV])
 def rms(x, s): m = int(s * R); c = np.cumsum(np.r_[0, (x ** 2).mean(1)]); i = np.arange(n); a, b = np.maximum(0, i - m // 2), np.minimum(n, i + m // 2); return np.sqrt((c[b] - c[a]) / (b - a) + 1e-10)
 X *= (niv / np.maximum(rms(X, 2.4), .012))[:, None]; X = np.tanh(X * 1.6) / 1.6

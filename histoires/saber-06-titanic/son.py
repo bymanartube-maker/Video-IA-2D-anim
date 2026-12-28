@@ -1,4 +1,4 @@
-# Son de Saber 05 (synthèse + voix) : python3 son.py sortie.wav bus.npy
+# Son de 60 secondes : Titanic (synthèse + voix) : python3 son.py sortie.wav bus.npy
 import sys
 from montage import vers, FIN
 D9 = FIN; src = open('../_test-baston/son.py').read(); exec(src[:src.index('# musique')].replace('D = 31.2', f'D = {D9}')); exec(src[src.index('def crac('):src.index('crac(.13')]); rz = np.random.default_rng(3); exec(src[src.index('def eclairs('):src.index('eclairs(14.0')])
@@ -96,46 +96,50 @@ def grillon(a, b, g=.07):
     for k0 in np.arange(a, b, .30): x = u(.16); pose(np.sin(2 * np.pi * 4300 * x) * (np.sin(2 * np.pi * 34 * x) > 0) * np.sin(np.pi * x / .16), k0, g)
 def roule(a, b, g=.3): ambiance(a, b, lambda d: g * br(d, 90, 1400)[:int(d * R)] * (.6 + .4 * np.sign(np.sin(2 * np.pi * 17 * u(d)[:int(d * R)]))))
 nuit = lambda d: vent(d) * .55
-for c in (6.5, 12.7, 19.0, 25.1, 30.6, 36.8, 43.5, 44.9, 48.7, 54.2, 57.6): fouet(c, .24)
-# --- LE DÉFI
-grave(0, 3.0, .16); ambiance(0, 3.05, lambda d: neon(d, .020)); N_(1, .05, 1.36); [couic(a, g0, d0) for a, g0, d0 in ((.15, .14, .7), (1.0, .20, .8), (2.0, .26, .8))]; [os_(a, .30) for a in (1.25, 2.15, 2.45, 2.7)]; [battement(a, .6) for a in (.3, 1.2, 2.0, 2.6)]
-cris(3.17, [('c5', 1., 1.), ('c2', .8, .7), ('c3', 1.25, .5)], 1.10, .76)
-# --- LE QUARTIER, LA MAMIE
-ambiance(4.0, 14.9, nuit); N_(2, 4.05, 1.28); pas(4.1, 6.4, .5, .26); H(1, 6.62, 1.34); couic(7.75, .14, .6); grave(8.4, 12.6, .13)
-N_(3, 8.65, 1.28); couic(9.95, .18, .7); os_(10.6, .35); battement(9.2, .5); battement(10.4, .6); cogne(11.42, 40, 1.4); couic(11.38, .34, .35); cris(11.62, [('c4', .7, .5), ('c1', .6, .35)], .55, .95); battement(12.3, .8)
-# --- TOUT L'IMMEUBLE
-N_(4, 12.75, 1.30); grave(12.7, 16.6, .16); [(klic(a, .5), pose(gong(74 + k0, .5), a, .05)) for k0, a in enumerate((13.0, 13.25, 13.47, 13.66, 13.83, 13.98, 14.12, 14.25, 14.37, 14.48))]
-clac(14.9, 1.3); cogne(14.92, 36, 1.0); [(os_(14.9 + a, .45), battement(14.9 + a, .8)) for a in (.42, .58, .70, .80, .88, .94, 1.0)]; souffle(15.4, .3); murmure(15.5, 16.4, .16)
-clac(16.62, 1.); ambiance(16.6, 19.0, lambda d: neon(d, .025)); murmure(16.7, 18.7, .10); H(2, 16.77, 1.36)
-# --- LE SOURIRE
-grave(19.0, 25.1, .16); N_(5, 19.45, 1.30); [(cogne(a, 40, .55), pouf_(a, .3)) for a in (19.35, 20.03, 20.72)]; [os_(a, .4) for a in (20.4, 20.7, 21.0, 21.3)]; grince(20.3, 1.4, .07); monstre('b1', 22.65, 1.5); couic(23.4, .16, .5); H(3, 24.32, 1.5); battement(24.05, .7)
-# --- IL ESSAIE DE LE FAIRE RIRE
-N_(6, 25.15, 1.30); pouf_(25.55, .8); trompe(25.75, .16); sonne(26.2, .3, .05); monstre('b2', 27.75, 1.35, .92); [(pose(boum(210, .12, 30), a, 1.1), pose(br(.05, 600, 4000) * np.exp(-u(.05) * 60), a, .6)) for a in (27.80, 28.12, 28.44)]
-H(4, 29.22, 1.36); monstre('b3', 30.7, 1.42, .92); trompe(33.22, .20); [pose(vit(voix('g1'), 1.5), a, .10) for a in (33.1,)]
-grillon(33.5, 34.7, .10); H(5, 33.70, 1.42); trompe(34.42, .08); monstre('b4', 34.8, 1.42, .92); [goutte(a, .16) for a in (35.6, 36.3)]
-# --- LES JOUES, LES LUNETTES
-N_(7, 36.85, 1.32); grave(36.8, 39.0, .13); couic(37.1, .34, .5); couic(37.7, .26, .6); couic(38.3, .28, .5)
-fouet(39.08, .7); cogne(39.10, 70, .9); klic(39.12, .8); [ding(39.2 + .13 * k0, .05) for k0 in range(5)]; montee(39.3, .6, .05, 900, 300)
-verre_(40.16, .9); pose(boum(120, .2, 18), 40.16, 1.); N_(8, 40.22, 1.34); battement(41.3, .8); battement(41.62, .8)
-grave(41.8, 43.5, .15); H(6, 41.97, 1.36); os_(43.25, .5)
-# --- LA BASTON
-fouet(43.86, .9, .4); couic(43.72, .22, .3); fouet(44.35, .3); frappe(45.24, 80, 1.1); roule(45.24, 45.64, .5); frappe(45.63, 46, 1.6); clac(45.75, 1.); debris(45.7, 6, .35)
-[pouf_(a, .4) for a in (46.3, 46.58, 46.87)]; pose(rev(voix('g1', .1, 1.0, .2), .5, .5), 46.4, .22); pose(sum(gong(m0, 1.4) for m0 in (62, 69, 74)), 47.18, .30); cogne(47.18, 60, 1.7); clac(47.19, 1.1)
-cris(47.93, [('c5', .85, 1.), ('c2', 1.1, .8), ('c3', .75, .7)], .74, 1.10)
-fouet(48.75, .5); klic(49.0, 1.2); klic(49.2, 1.2)
-montee(49.45, 1.3, .16); dire(rev(voix('h7'), .6, .16), 49.50, 1.62, 14); [pouf_(a, .5) for a in (49.6, 49.8, 50.0)]; aura_(49.5, 50.8, .06)
-[(agrafe(50.85 + a, 1.25), cogne(50.85 + a, 60, .5)) for a in (.12, .36, .58, .78, .96, 1.12, 1.26)]; frappe(52.12, 44, 1.2)
-couic(53.05, .22, .7); trompe(53.6, .10); pose(vit(voix('g1', .1, 1.1, .3), 1.2), 53.3, .16)
-# --- PRÉSENTABLE
-ambiance(54.2, 60.4, nuit); H(8, 54.32, 1.36); [pose(boum(180, .10, 32), a, .35) for a in (54.6, 54.85, 55.1)]; pose(verre_note(), 56.4, .05); pouf_(56.42, .4); N_(9, 57.68, 1.30); pas(57.7, 60.3, .5, .26)
-# --- LE MIROIR
-ambiance(60.4, 67.0, lambda d: neon(d, .014)); goutter(60.5, 64.0, .20, .7); pas(61.75, 63.0, .5, .28); grave(61.5, 66.0, .13); couic(62.4, .16, 1.1); [os_(a, .30) for a in (62.7, 63.2, 63.6)]; [battement(a, .7) for a in (62.4, 63.2, 63.95)]
-gresil(63.9, .3, .2); dire(voix('b5'), 64.25, 1.45, 13)
-cris(66.02, [('c5', 1.05, 1.), ('c1', .8, .9), ('c4', 1.3, .6), ('c2', .7, .6)], 1.2, 1.1)
-
-# --- « CHEZ TOI »
-grave(64.4, 67.4, .17); ambiance(64.7, 67.4, lambda d: .8 * bus_(d)); ding(65.25, .26); gresil(65.26, .2, .10); [os_(a, .4) for a in (65.8, 66.0, 66.2, 66.42)]; grince(65.7, 1.0, .06); monstre('b2', 65.5, 1.42)
-cris(67.52, [('c5', 1., 1.), ('c1', 1.1, .8), ('c2', .78, .8)], 1.2, 1.08); cogne(68.62, 30, 1.0)
+# --- le Titanic : coque qui gémit, eau, ascenseur, gueule
+def coque(a, d=2.2, g=.10, f=70): x = u(d); w = 2 * np.pi * np.cumsum(f * (1 + .25 * np.sin(2 * np.pi * .4 * x) + .03 * np.sin(2 * np.pi * 9 * x))) / R; pose(rev((np.sin(w) + .7 * np.sin(2.02 * w) + .5 * np.sin(3.4 * w) + .3 * np.sin(5.3 * w)) * np.sin(np.pi * x / d) ** 1.3, 2.2, .5), a, g)
+def bip(a, g=.10, f=1320, d=.07): x = u(d); pose(np.sin(2 * np.pi * f * x) * np.minimum(1, x / .004) * np.minimum(1, (d - x) / .02), a, g)
+def machoire(a, g=1.): cogne(a, 38, 1.5 * g); pose(br(.06, 900, 8000) * np.exp(-u(.06) * 50), a, .9 * g); [klic(a + .012 * k0, .35 * g) for k0 in range(4)]; pose(boum(90, .3, 12), a, g)
+def rugit(a, d=1.2, g=.5, q=.55): c0 = vit(voix('c2'), q)[:int(d * R)]; c0 = c0 / (np.abs(c0).max() + 1e-6); c0 = c0 * np.minimum(1, np.arange(len(c0)) / 2000) * np.minimum(1, (len(c0) - np.arange(len(c0))) / 4000); pose(rev(np.tanh(c0 * 2.2), 1.4, .3), a, g); x = u(d); pose(br(d, 40, 300)[:len(x)] * np.sin(np.pi * x / d), a, g * 1.4)
+def porte_(a, d=.45, g=.4): roule(a, a + d, g); pose(boum(85, .25, 14), a + d, g * 2.4); klic(a + d, g * 1.6)
+def bulles(a, b, g=.2): [goutte(k0 + rng.uniform(0, .05), g * rng.uniform(.4, 1.1)) for k0 in np.arange(a, b, .09)]
+def carillon(a, g=.22): ding(a, g); x = u(1.4); pose(np.sin(2 * np.pi * 1661 * x) * np.exp(-x * 3) + .5 * np.sin(2 * np.pi * 3322 * x) * np.exp(-x * 5), a + .16, g)
+def marche_eau(a, b, e=.42, g=.45): [(pose(br(.34, 300, 4500) * np.sin(np.pi * u(.34) / .34) ** 1.4, k0, g), goutte(k0 + .2, g * .3)) for k0 in np.arange(a, b, e)]
+eau_ = lambda d: br(d, 180, 1300)[:int(d * R)] * .055 * (.7 + .3 * np.sin(2 * np.pi * .8 * u(d)[:int(d * R)]))
+cabine = lambda d: neon(d, .018) + .4 * machine(d, .05, .9)
+for c in (6.25, 10.2, 15.1, 18.2, 25.2, 26.9, 43.5, 46.9, 53.0, 55.2): fouet(c, .24)
+# --- L'ACCROCHE
+ambiance(0, 3.0, eau_); grave(0, 3.0, .17); coule(0, 3.0, .05); N_(1, .05, 1.38); coque(.1, 2.6, .10); rugit(.9, 2.0, .20, .42); [os_(a, .28) for a in (1.7, 2.1, 2.5)]; [battement(a, .7) for a in (.3, 1.1, 1.8, 2.3, 2.7)]; plouf(.35, .35)
+cris(3.02, [('c5', .85, 1.), ('c2', .6, 1.), ('c3', .8, .6)], 1.15, .60); machoire(3.52, 1.3)
+# --- L'ASCENSEUR
+ambiance(3.95, 9.0, cabine); N_(2, 3.95, 1.30); [bip(3.95 + .24 * k0, .06, 880 + 60 * k0) for k0 in range(8)]; H(1, 6.3, 1.40); klic(8.22, 1.5); bip(8.23, .16, 1480, .22); gresil(8.3, .35, .16); grave(8.2, 8.9, .15)
+carillon(8.72, .24); porte_(8.85, .62, .4); ambiance(8.9, 11.9, eau_); coule(8.95, 10.4, .10); coque(9.2, 2.0, .09); H(2, 10.25, 1.42)
+# --- SOIXANTE SECONDES
+ambiance(11.9, 27.9, eau_); marche_eau(11.95, 12.3, .3, .35); porte_(12.18, .24, .6); cogne(12.42, 44, 1.2); N_(3, 11.97, 1.34); bip(12.45, .18, 1320, .3); marche_eau(13.6, 15.0, .42, .30); coque(13.3, 2.2, .10, 58); coule(13.4, 15.1, .06)
+# --- LE STEWARD
+grave(15.1, 18.2, .15); dire(rev(voix('b1'), 1., .16), 15.3, 1.42, 14); [gresil(a, .2, .07) for a in (15.6, 16.9)]; goutter(15.2, 27.8, .10, .8); H(3, 18.25, 1.42)
+N_(4, 20.45, 1.32); grave(20.4, 25.2, .15)
+for a in (21.20, 22.18): clac(a, 1.0); plouf(a + .06, .30); clac(a + .19, .7); cogne(a + .19, 46, 1.0); battement(a + .25, .8)
+dire(rev(voix('b2'), 1., .16), 23.25, 1.46, 14); coque(23.2, 1.9, .07, 62); [battement(a, .5) for a in (23.3, 24.2)]; H(4, 25.25, 1.42)
+[couic(a, .22, .22) for a in (27.20, 27.52)]; [pose(boum(240, .06, 40), a, .5) for a in (27.32, 27.60)]
+# --- L'APPÂT
+plouf(27.92, .7); ambiance(27.95, 30.0, lambda d: br(d, 40, 380)[:int(d * R)] * .16); bulles(28.0, 29.9, .13); grave(27.9, 32.0, .18); N_(5, 27.97, 1.36); [battement(a, .7) for a in (28.3, 29.2)]
+ambiance(30.0, 62.0 - 11.4, eau_); N_(6, 30.05, 1.38); couic(30.2, .14, 1.0); couic(31.0, .16, .8); rugit(30.9, 1.0, .16, .40); clac(31.92, 1.1)
+souffle(32.02, .3); os_(32.2, .4); cris(32.42, [('c5', .8, 1.), ('c2', .55, 1.), ('c1', .8, .7)], 1.2, .84); rugit(32.45, .8, .5)
+H(5, 33.45, 1.45); goutter(33.4, 34.9, .14, .4)
+# --- VINGT SECONDES
+N_(7, 35.05, 1.42); marche_eau(35.0, 37.1, .30, .45); [(machoire(a, .5), rugit(a + .1, .6, .20)) for a in (35.55, 36.40)]; H(6, 37.15, 1.46); marche_eau(37.1, 39.0, .40, .30); [machoire(a, .45) for a in (37.75, 38.55)]
+clac(39.0, 1.4); cogne(39.02, 36, 1.2); goutter(39.2, 42.4, .22, .5); klic(39.24, .8); bulles(39.6, 40.3, .10); grave(39.3, 42.5, .15); [battement(a, .7) for a in (39.6, 40.4, 41.2, 41.8, 42.2)]; H(9, 40.7, 1.44); bulles(41.3, 42.4, .16); couic(41.9, .10, .5)
+cris(42.52, [('c5', .9, 1.), ('c2', .6, 1.), ('c4', .8, .6)], 1.2, .74); machoire(43.20, 1.2)
+# --- LA CHAISE
+plouf(43.5, .5); aura_(43.5, 44.6, .05); dire(rev(voix('h7'), .5, .12), 43.55, 1.62, 14); montee(44.0, .6, .12); fouet(44.80, .9, .34); frappe(45.09, 48, 1.5); [os_(a, .5) for a in (45.12, 45.2)]; rugit(45.15, 1.4, .34, .62)
+[pose(boum(150, .08, 34) + .5 * br(.08, 400, 3000) * np.exp(-u(.08) * 40), a, .45) for a in np.arange(45.5, 46.8, .19)]; grince(45.6, 1.1, .07); [ding(45.7 + .15 * k0, .035) for k0 in range(5)]
+N_(8, 46.95, 1.42); [os_(a, .8) for a in (47.55, 47.62)]; debris(47.55, 7, .4); rugit(47.6, .7, .35); [bip(a, .16, 1320, .10) for a in (46.98, 47.40, 47.82)]; bip(48.22, .2, 1760, .4)
+carillon(48.28, .26); porte_(48.34, .32, .4); marche_eau(48.6, 49.2, .25, .35); rugit(49.3, .8, .55, .5); marche_eau(49.3, 50.0, .13, .5); porte_(49.68, .42, .6); machoire(50.10, 1.5); frappe(50.11, 38, 1.5); clac(50.12, 1.1); couic(50.2, .2, .3)
+# --- PLUS PERSONNE ?
+ambiance(50.5, 60.4, cabine); goutter(50.6, 60.2, .17, .7); souffle(51.05, .10); N_(9, 53.05, 1.32); [bip(53.0 + .18 * k0, .055, 880 + 70 * (k0 * 5 % 8)) for k0 in range(12)]; H(8, 55.3, 1.40)
+[gresil(a, .25, .10) for a in (56.4, 57.1, 57.9, 59.6)]; couic(56.3, .12, .9); [os_(a, .30) for a in (56.5, 56.9, 57.2)]; grave(56.2, 60.4, .17); [battement(a, .7) for a in (57.0, 57.8, 58.6, 59.4, 59.9)]; dire(rev(voix('b3'), 1., .2), 58.3, 1.56, 14)
+cris(60.42, [('c5', 1.05, 1.), ('c1', .8, .9), ('c4', 1.3, .6), ('c2', .7, .7)], 1.25, 1.06); machoire(61.50, .8)
 M = np.tanh(M * 1.05); B = mixe(M, V, K); X = limite((B + V) * 1.35); X[-3000:] *= np.linspace(1, 0, 3000)
 if len(sys.argv) > 2: np.save(sys.argv[2], np.stack([B, V, K])[:, ::4].astype(np.float32))
 w = wave.open(sys.argv[1], 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(R); w.writeframes((X * 32767).astype(np.int16).tobytes())
