@@ -11,7 +11,7 @@ T = [('n', .05, 1.72, 1660, 'Il a *soixante secondes*/pour sortir du *Titanic*.'
  ('p', 15.30, 16.55, 1660, 'Tout va bien, monsieur.'), ('p', 16.57, 18.15, 1660, 'Le Titanic/est *insubmersible*.'),
  ('p', 18.25, 20.32, BAS, 'Insubmersible ? Frère…/y a de *l’eau* partout !'),
  ('n', 20.45, 21.85, 1660, 'À chaque fois que/*la lumière saute*…'), ('n', 21.87, 23.05, 1660, 'il se *rapproche*.'),
- ('p', 23.25, 24.15, 1660, 'Tout va bien, monsieur.'), ('p', 24.17, 25.12, 1660, '*Suivez-moi*.'),
+ ('p', 23.25, 24.15, 1770, 'Tout va bien, monsieur.'), ('p', 24.17, 25.12, 1770, '*Suivez-moi*.'),
  ('p', 25.25, 26.85, BAS, '*Cligne des yeux*, là./C’est malpoli.'),
  ('n', 27.97, 28.88, BAS, 'Regarde bien *ses pieds*.'), ('n', 28.90, 29.98, BAS, 'Ils touchent *pas le sol*.'),
  ('n', 30.05, 30.95, 1660, 'C’est pas *un homme*.'), ('n', 30.97, 31.92, 1660, 'C’est *un appât* !'),
@@ -20,7 +20,7 @@ T = [('n', .05, 1.72, 1660, 'Il a *soixante secondes*/pour sortir du *Titanic*.'
  ('p', 37.15, 38.95, BAS, 'Je cours pas, moi./Je… je *marche vite*.'), ('p', 40.70, 42.10, BAS, 'Il est passé où,/*le gros* ?'),
  ('p', 43.55, 45.35, 1660, '*Tiens*, gros poisson !/*Mange ça* !'),
  ('n', 46.95, 47.36, BAS, '{\\fs130}*Trois !*'), ('n', 47.38, 47.78, BAS, '{\\fs130}*Deux !*'), ('n', 47.80, 48.25, BAS, '{\\fs130}*Un !*'),
- ('n', 53.05, 53.95, 1660, '*Prochaine époque* ?'), ('n', 53.97, 55.18, 1660, 'C’est *toi* qui choisis,/en commentaire.'),
+ ('n', 53.05, 53.95, 190, '*Prochaine époque* ?'), ('n', 53.97, 55.18, 190, 'C’est *toi* qui choisis,/en commentaire.'),
  ('p', 55.30, 57.15, BAS, 'La prochaine fois…/je prends *les escaliers*.'), ('p', 58.30, 59.95, BAS, '*Quel étage*… monsieur ?')]
 # chrono : (temps scène, secondes restantes) ; il saute quand la lumière saute
 CH = [(12.42, 60.95), (21.20, 51.2), (21.21, 47), (22.18, 46), (22.19, 42), (31.92, 32.2), (31.93, 23.9), (34.9, 20.99), (39.0, 16.9), (39.22, 9.9), (46.94, 3.99), (47.38, 2.99), (47.80, 1.99), (48.22, .99), (48.30, 0)]
