@@ -13,3 +13,5 @@
 | 61–65 | Nuit, annonce « Poupée à donner. URGENT. » | KHALTI : À donner ? Mahboula ! Mets trois euros. |
 
 Voix essayées pour Khalti (ElevenLabs, eleven_v4, 1.08) : 1 Sawsan mS4cERRqrNy5Kmlx8Udf, 2 Noorah ckaeRWMtCV0u0pUT3wX1, 3 Ghizlane OfGMGmhShO8iL9jCkXy8, 4 Jahanara DCOSBwCoQcrLth8OVv5v. Ton : `[strong Algerian accent, bossy old auntie, annoyed]`.
+
+**Voix retenue : 3, Ghizlane, vieillie.** Vitesse 1.02. Essais : A ton `[75-year-old grandmother, elderly raspy voice, strong Algerian accent, grumpy]` ; B = A + hauteur ×.95, vibrato 5.6 Hz .08, tremolo 6.3 Hz .12 ; C ton `[very old woman, hoarse croaky trembling voice, strong Algerian accent, annoyed]` + hauteur ×.92, .10, .15. Hauteur par asetrate + atempo (rubberband rend un son muet ici).
