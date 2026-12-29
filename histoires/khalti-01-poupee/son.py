@@ -122,14 +122,17 @@ def boue_(a, b, e=.42, g=.4): [(pose(br(.16, 250, 2600) * np.sin(np.pi * u(.16) 
 def copie(n, a, g=1.4, q=.93): b0 = vit(voix(n), q); b0 = b0 / np.abs(b0).max() * .8; x = np.arange(len(b0)) / R; dire(rev(np.tanh(1.5 * (b0 * (1 + .22 * np.sign(np.sin(2 * np.pi * 34 * x))) + .22 * vit(b0, .8)[:len(b0)])), 1.3, .28), a, g, 14)      # la voix volée par le raptor
 KH = lambda n, at, g=1.46, e=14: dire(voix(n), at, g, e)
 def lame(a, g=.3, d=.7): x = u(d); pose(rev(sum(np.sin(2 * np.pi * f * x * (1 + .02 * x)) * np.exp(-x * q) for f, q in ((3520, 5), (5274, 7), (7030, 9))) * .4 + br(d, 4000, 14000)[:len(x)] * np.exp(-x * 16) * .5, 1.0, .25), a, g)
-# --- ACCROCHE : trois, deux, un
-ambiance(0, 7.2, lambda d: .6 * machine(d, .03, .9) + .4 * vent(d)); grave(0, 3.95, .15); N_(1, .02, 1.46); [frotte(x, x + .12, .13, .28) for x in np.arange(.1, 3.9, .571)]; lame(.12, .30); [tch(x, .28) for x in (.5, 1.0, 1.5)]
-for x0, a0, b0 in ((2.06, 0, .46), (2.70, .46, .92), (3.34, .98, 1.37)): dire(voix('n9', a0, b0), x0 + .02, 1.62, 15); cogne(x0, 40, .8); tch(x0, .6); battement(x0 + .30, .7)
-lame(2.24, .55); souffle(3.3, .4); rale(3.40, .5, .30, 70); montee(3.92, .5, .45); fouet(4.0, .9, .22)
-clac(4.02, 1.3); crac(4.02, .5); lame(4.03, .35, .5); KH('k0', 4.56); lame(4.62, .25, .5); ding(5.44, .16)
-glisse(6.32, .20); pouf_(6.76, .55); goutte(6.78, .3); [klic(x, .35) for x in (6.95, 7.08)]
-# --- LA BROCANTE, 6 h du matin
 def ronfle(a, g=.34): x = u(.95); w = np.sin(2 * np.pi * 46 * x + 3 * np.sin(2 * np.pi * 23 * x)); pose((np.maximum(0, w) ** 3 * br(.95, 120, 1500)[:len(x)] * 1.6 + .3 * np.sin(2 * np.pi * 88 * x)) * np.sin(np.pi * x / .95) ** 1.3, a, g); y = u(.45); pose(np.sin(2 * np.pi * np.cumsum(900 + 500 * y / .45) / R) * np.sin(np.pi * y / .45) ** 2, a + 1.0, g * .22)
+# --- ACCROCHE : sous le lit
+ambiance(100, 109.5, lambda d: .55 * vent(d)); grave(100, 103.5, .16); ronfle(100.02, .20); N_(10, 100.10, 1.62); battement(100.45, .8); grince(100.55, .5, .10); battement(101.25, .9)
+[klic(x, .32) for x in np.arange(101.45, 102.1, .065)]; grince(101.5, .6, .12); tch(102.20, .7); [klic(x, .6) for x in (102.22, 102.27, 102.31)]; souffle(101.9, .30); battement(102.35, 1.0)
+roule(102.75, 103.35, .05); grince(102.8, .55, .06); rale(102.85, .45, .12, 66)
+cris(103.55, (('c1', 1.0, 1.), ('c3', .8, .9), ('c4', 1.15, .8)), 1.15, .66); machoire(103.56, .8); rugit(103.55, .6, .35)
+ronfle(104.27, .42)
+[crac(105.0 + .16 + x, g) for x, g in ((0, 1.5), (.06, 1.1), (.13, .9), (.24, .6))]; cogne(105.18, 50, 1.3); klic(105.2, 1.2)
+dire(rev(np.tanh(1.5 * voix('p5', 0, 1.06)), .8, .15), 105.71, 1.6); couic(105.72, .16, .5)
+KH('k12', 106.85, 1.55); trompe(109.10, .13)
+SUITE = '''# --- LA BROCANTE, 6 h du matin
 def coq(a, g=.10): x = u(1.0); w = np.interp(x, [0, .12, .2, .34, .45, .8, 1.0], [620, 820, 700, 980, 1150, 1050, 640]); p = 2 * np.pi * np.cumsum(w * (1 + .02 * np.sin(2 * np.pi * 28 * x))) / R; pose(rev((np.sin(p) + .6 * np.sin(2 * p) + .4 * np.sin(3 * p)) * np.minimum(1, x / .03) * np.minimum(1, (1. - x) / .15) * (1 - .8 * np.exp(-((x - .16) / .03) ** 2)) , 1.8, .5), a, g)
 ambiance(7.2, 18.9, lambda d: .75 * vent(d) + neon(d, .012)); fouet(7.22, .5, .3); carillon(7.26, .20); coq(7.45, .10); [tch(x, .34) for x in np.arange(7.35, 9.8, .42)]; [ding(x, .05) for x in (7.9, 8.75, 9.4)]
 N_(2, 7.28); N_(3, 9.92); ronfle(10.0, .30); ronfle(11.3, .22); klic(10.62, .8); trompe(11.98, .12); pouf_(12.02, .35)
@@ -162,6 +165,9 @@ frappe(58.72, 46, 2.3); cogne(58.73, 34, 2.0); clac(58.73, 1.5); pose(br(.10, 12
 ambiance(59.5, 63.2, lambda d: .15 * vent(d)); [piaille(x, .09, .05, 2600) for x in (59.55, 59.72, 60.9, 61.3, 62.0)]; carillon(59.5, .16); KH('k9', 59.55); dire(voix('p3'), 61.50, 1.5); fouet(62.58, .3, .25); pouf_(62.74, 1.0); pose(boum(90, .25, 14), 62.74, 1.0); goutte(62.80, .3)
 # --- l'annonce
 ambiance(63.2, 67.4, lambda d: .4 * vent(d)); grillon(63.2, 67.2, .028); [frotte(x, x + .05, .05, .55) for x in np.arange(63.25, 64.45, .085)]; tch(64.52, .5); clac(64.74, .8); KH('k10', 64.78); ding(66.02, .22); ding(66.10, .18); trompe(67.0, .13)
+'''
+from montage import ACC
+if not ACC: exec(SUITE)
 M = np.tanh(M * 1.05); B = mixe(M, V, K); X = limite((B + V) * 1.35); X[-3000:] *= np.linspace(1, 0, 3000)
 if len(sys.argv) > 2: np.save(sys.argv[2], np.stack([B, V, K])[:, ::4].astype(np.float32))
 w = wave.open(sys.argv[1], 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(R); w.writeframes((X * 32767).astype(np.int16).tobytes())
