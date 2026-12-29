@@ -5,10 +5,10 @@ from montage import vers
 BAS = 1560
 # (n = narrateur, p = personnage ; début ; fin ; hauteur ; texte, *mot* = rouge, / = retour à la ligne)
 T = [('n', 100.10, 101.10, 300, 'Ne laisse *jamais* ta main…'), ('n', 101.12, 102.30, 300, '…dépasser du *lit*.'), ('p', 105.72, 106.78, 1640, '*AÏE !* Aïe aïe aïe !'), ('p', 106.85, 108.10, 1640, 'Oh… va te couper'), ('p', 108.12, 109.40, 1640, 'les *ongles*, toi !'),
- ('n', 7.28, 8.42, BAS, '*Six heures* du matin.'), ('n', 8.44, 9.86, BAS, 'Khalti est déjà/à la *brocante*.'), ('n', 9.92, 12.18, BAS, 'Même les vendeurs,/ils *dorment* !'),
+ ('n', 7.28, 8.42, BAS, '*Six heures* du matin.'), ('n', 8.44, 9.86, BAS, 'L’Hadja est déjà/à la *brocante*.'), ('n', 9.92, 12.18, BAS, 'Même les vendeurs,/ils *dorment* !'),
  ('p', 12.24, 13.68, BAS, '*Trois euros*…'), ('p', 13.75, 15.62, 1640, 'Mais attention, madame,/elle *tue* les gens !'), ('p', 15.78, 16.86, BAS, 'Elle *tue* les gens ?'), ('p', 16.88, 17.98, BAS, 'Alors *deux* euros.'),
  ('p', 20.05, 21.84, BAS, 'À trois heures…/tu *meurs*…'), ('p', 21.95, 23.24, BAS, 'À trois heures,/je *dors*.'), ('p', 23.26, 24.84, BAS, 'Viens à midi,/tu *manges*.'),
- ('p', 27.36, 28.74, BAS, 'Inès ?/Va te *coucher* !'), ('p', 28.82, 30.02, BAS, 'Demain, y’a *école* !'), ('n', 30.06, 31.40, BAS, 'Khalti…/C’est *pas* Inès !'), ('p', 31.46, 32.74, BAS, 'Attends,/mes *lunettes*.'),
+ ('p', 27.36, 28.74, BAS, 'Inès ?/Va te *coucher* !'), ('p', 28.82, 30.02, BAS, 'Demain, y’a *école* !'), ('n', 30.06, 31.40, BAS, 'L’Hadja…/C’est *pas* Inès !'), ('p', 31.46, 32.74, BAS, 'Attends,/mes *lunettes*.'),
  ('p', 35.10, 36.42, 1640, 'Oh… t’es toute *pâle*, toi.'), ('p', 36.44, 37.38, 1640, 'Tu *manges* pas ?'), ('p', 38.62, 40.52, BAS, 'JE SUIS TON PIRE/*CAUCHEMAR* !!'), ('p', 40.68, 41.72, BAS, '*Mahboula*, va !'), ('p', 41.74, 43.12, 1640, 'Bouge pas !/Taille *quarante-deux* !'),
  ('n', 44.66, 46.80, BAS, 'Non… pas le salon/des *invités* !'), ('n', 46.88, 48.94, BAS, 'Même son *mari*, il a/pas le droit de s’asseoir !'), ('p', 50.66, 52.28, BAS, 'Ya l’*hmara*…/*Cours* !'), ('p', 52.34, 53.76, BAS, 'Euh… *pardon*, madame ?'),
  ('n', 54.95, 56.60, BAS, 'Elle a *jamais* raté/personne !'), ('n', 56.74, 58.50, BAS, 'Demande à ses *neveux* !'), ('p', 59.55, 61.34, BAS, 'Mange,/t’as *rien* mangé !'), ('p', 61.50, 63.10, BAS, 'C’est ma *quatrième*/assiette…'),
