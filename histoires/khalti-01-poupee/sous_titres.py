@@ -12,7 +12,7 @@ T = [('n', 100.10, 101.10, 300, 'Ne laisse *jamais* ta main…'), ('n', 101.12, 
  ('p', 35.10, 36.42, 1640, 'Oh… t’es toute *pâle*, toi.'), ('p', 36.44, 37.38, 1640, 'Tu *manges* pas ?'), ('p', 38.62, 40.52, BAS, 'JE SUIS TON PIRE/*CAUCHEMAR* !!'), ('p', 40.68, 41.72, BAS, '*Mahboula*, va !'), ('p', 41.74, 43.12, 1640, 'Bouge pas !/Taille *quarante-deux* !'),
  ('n', 44.66, 46.80, BAS, 'Non… pas le salon/des *invités* !'), ('n', 46.88, 48.94, BAS, 'Même son *mari*, il a/pas le droit de s’asseoir !'), ('p', 50.66, 52.28, BAS, 'Ya l’*hmara*…/*Cours* !'), ('p', 52.34, 53.76, BAS, 'Euh… *pardon*, madame ?'),
  ('n', 54.95, 56.60, BAS, 'Elle a *jamais* raté/personne !'), ('n', 56.74, 58.50, BAS, 'Demande à ses *neveux* !'), ('p', 59.55, 61.34, BAS, 'Mange,/t’as *rien* mangé !'), ('p', 61.50, 63.10, BAS, 'C’est ma *quatrième*/assiette…'),
- ('p', 64.78, 66.02, 1640, 'À donner ? *Mahboula* !'), ('p', 66.04, 67.18, 1640, 'Mets *trois euros* !')]
+ ('p', 64.78, 66.02, 210, 'À donner ? *Mahboula* !'), ('p', 66.04, 67.18, 210, 'Mets *trois euros* !')]
 CARTES = [(7.24, 9.70, 330, 'LE MATIN MÊME', '6 H 00'), (18.94, 19.88, 330, 'CETTE NUIT-LÀ', '')]
 CPT = []
 from montage import ACC
