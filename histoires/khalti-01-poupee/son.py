@@ -134,7 +134,7 @@ dire(rev(np.tanh(1.5 * voix('p5', 0, 1.06)), .8, .15), 105.71, 1.6); couic(105.7
 KH('k12', 106.85, 1.55); trompe(109.10, .13)
 SUITE = '''# --- LA BROCANTE, 6 h du matin
 def coq(a, g=.10): x = u(1.0); w = np.interp(x, [0, .12, .2, .34, .45, .8, 1.0], [620, 820, 700, 980, 1150, 1050, 640]); p = 2 * np.pi * np.cumsum(w * (1 + .02 * np.sin(2 * np.pi * 28 * x))) / R; pose(rev((np.sin(p) + .6 * np.sin(2 * p) + .4 * np.sin(3 * p)) * np.minimum(1, x / .03) * np.minimum(1, (1. - x) / .15) * (1 - .8 * np.exp(-((x - .16) / .03) ** 2)) , 1.8, .5), a, g)
-ambiance(7.2, 18.9, lambda d: .75 * vent(d) + neon(d, .012)); fouet(7.22, .5, .3); carillon(7.26, .20); coq(7.45, .10); [tch(x, .34) for x in np.arange(7.35, 9.8, .42)]; [ding(x, .05) for x in (7.9, 8.75, 9.4)]
+ambiance(7.2, 18.9, lambda d: .75 * vent(d) + neon(d, .012)); fouet(7.22, .5, .3); carillon(7.26, .20); coq(7.45, .10); [tch(x, .30) for x in np.arange(7.70, 9.8, .50)]; [(klic(x, .55), cogne(x, 95, .16)) for x in (8.14, 9.14)]; [ding(x, .05) for x in (7.9, 8.75, 9.4)]
 N_(2, 7.28); N_(3, 9.92); ronfle(10.0, .30); ronfle(11.3, .22); klic(10.62, .8); trompe(11.98, .12); pouf_(12.02, .35)
 dire(voix('v1'), 12.24, 1.42); fouet(12.35, .25); dire(voix('v2'), 13.75, 1.42); grince(14.70, .7, .10); rale(15.35, .3, .14, 70); KH('k2', 15.78); ding(16.98, .24); ding(17.06, .20); [klic(x, .4) for x in (17.0, 17.08)]
 klic(18.10, 1.0); pose(boum(150, .16, 24), 18.12, .9); ding(18.12, .24); ding(18.24, .20)
