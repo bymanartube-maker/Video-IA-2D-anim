@@ -1,8 +1,8 @@
 # KHALTI, ép. 01 : La poupée à 2 euros (≈ 65 s)
 | Temps | Image | Texte |
 |---|---|---|
-| 0–3 | Nuit, Khalti tricote dans son lit, la poupée lève un couteau derrière elle | NARR : Cette poupée tue tous ceux qui l'achètent… / KHALTI : Elle était en promotion. |
-| 3–13 | Brocante, 6 h du matin, encore nuit bleue, lampe torche, vendeurs endormis dans leur camion | NARR : Six heures du matin. Khalti est déjà à la brocante. Même les vendeurs, ils dorment ! / VENDEUR : Trois euros… mais attention, madame, elle tue les gens. / KHALTI : Elle tue les gens ? Alors deux euros. |
+| 0–7,2 | Cuisine, nuit : Khalti épluche des patates à la cuillère, la poupée lève un énorme couteau derrière elle ; gros plans 3, 2, 1 ; elle attrape le poignet sans se retourner, garde le couteau, continue ; une épluchure tombe sur la poupée | NARR : Dans trois secondes, cette poupée va la tuer. Trois… Deux… Un… / KHALTI : Ah, merci ! Je le cherchais. |
+| +4 s sur la suite | Carton « LE MATIN MÊME, 6 H ». Brocante, 6 h du matin, encore nuit bleue, lampe torche, vendeurs endormis dans leur camion | NARR : Six heures du matin. Khalti est déjà à la brocante. Même les vendeurs, ils dorment ! / VENDEUR : Trois euros… mais attention, madame, elle tue les gens. / KHALTI : Elle tue les gens ? Alors deux euros. |
 | 13–19 | 2 h 59, la tête de la poupée tourne | POUPÉE : À trois heures… tu meurs. / KHALTI : À trois heures, je dors. Viens à midi, tu manges. |
 | 19–29 | Noir, petits pas, sans lunettes | KHALTI : Inès ? Va te coucher, y a école. / NARR : Khalti… c'est pas Inès. / KHALTI : Attends, mes lunettes. → SCREAMER |
 | 29–33 | Silence | KHALTI : Oh… t'es toute pâle, toi. Tu manges pas ? |
