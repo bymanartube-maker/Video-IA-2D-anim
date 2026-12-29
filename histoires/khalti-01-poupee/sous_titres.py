@@ -4,7 +4,7 @@ import sys, re
 from montage import vers
 BAS = 1560
 # (n = narrateur, p = personnage ; début ; fin ; hauteur ; texte, *mot* = rouge, / = retour à la ligne)
-T = [('n', .04, 2.05, 300, 'Dans *trois secondes*…/cette poupée va *la tuer*.'), ('p', 4.58, 5.44, 1640, 'Ah, *merci* !'), ('p', 5.46, 6.78, 1640, 'Je le *cherchais*.')]
+T = [('n', .04, 2.05, 205, 'Dans *trois secondes*…/cette poupée va *la tuer*.'), ('p', 4.58, 5.44, 1640, 'Ah, *merci* !'), ('p', 5.46, 6.78, 1640, 'Je le *cherchais*.')]
 CPT = [(2.06, 2.70, '3'), (2.70, 3.34, '2'), (3.34, 3.92, '1')]
 h = lambda s: f'{int(s // 3600)}:{int(s // 60) % 60:02d}:{s % 60:05.2f}'
 FS, PAS = 84, 68   # taille, écart entre les deux lignes (serré)
