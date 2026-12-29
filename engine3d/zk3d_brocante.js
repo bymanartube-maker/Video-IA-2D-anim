@@ -34,7 +34,7 @@ export function brocante(W, P) {
   van(-3.55, -2.2, .28, c('#e8ecf6')); van(3.65, -5.0, -.35, c('#e0b23c')); van(-3.7, -7.0, .2, c('#4f7fc0')); van(3.7, .6, -.25, c('#d8dfe8'));
   for (const [m, L] of T) M(fusion(L), m, { trait: .0035 });
   // banderole
-  M(new THREE.PlaneGeometry(3.6, .52, 24, 1), P.mat({ side: THREE.DoubleSide, tex: .04, rim: .3, map: toile(2048, 296, (g, w, h) => { g.fillStyle = '#ffd23c'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c8283c'; g.lineWidth = 16; g.strokeRect(16, 16, w - 32, h - 32); g.fillStyle = '#c8283c'; g.font = '900 178px Montserrat, MS, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('GRANDE BROCANTE', w / 2, h / 2 + 10, w - 120); }) }), { pos: [0, 2.32, -4.2] });
+  M(new THREE.PlaneGeometry(3.6, .52, 24, 1), P.mat({ side: THREE.DoubleSide, tex: .04, rim: .3, map: toile(2048, 296, (g, w, h) => { g.fillStyle = '#ffd23c'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c8283c'; g.lineWidth = 16; g.strokeRect(16, 16, w - 32, h - 32); g.fillStyle = '#c8283c'; g.font = '900 178px Montserrat, MS, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('GRANDE BROCANTE', w / 2, h / 2 + 10, w - 120); }) }), { pos: [0, 2.62, -8.6] });
   // brume au sol
   const BR = [...Array(10)].map((_, i) => { const h = halo(W, G, [(r() - .5) * 7, .25, 2 - i * 1.3], 4.2, '150,180,240', .13); h.scale.y = 1.1; return h; });
   return { g: G, dir: [-.45, .72, .55], maj(t) { BR.forEach((h, i) => { h.position.x = 3 * Math.sin(i * 2.1 + t * .05); }); HA.forEach((h, i) => { h.material.opacity = .8 + .2 * Math.sin(t * 3 + i); }); } }; }

@@ -128,6 +128,40 @@ for x0, a0, b0 in ((2.06, 0, .46), (2.70, .46, .92), (3.34, .98, 1.37)): dire(vo
 lame(2.24, .55); souffle(3.3, .4); rale(3.40, .5, .30, 70); montee(3.92, .5, .45); fouet(4.0, .9, .22)
 clac(4.02, 1.3); crac(4.02, .5); lame(4.03, .35, .5); KH('k0', 4.56); lame(4.62, .25, .5); ding(5.44, .16)
 glisse(6.32, .20); pouf_(6.76, .55); goutte(6.78, .3); [klic(x, .35) for x in (6.95, 7.08)]
+# --- LA BROCANTE, 6 h du matin
+def ronfle(a, g=.34): x = u(.95); w = np.sin(2 * np.pi * 46 * x + 3 * np.sin(2 * np.pi * 23 * x)); pose((np.maximum(0, w) ** 3 * br(.95, 120, 1500)[:len(x)] * 1.6 + .3 * np.sin(2 * np.pi * 88 * x)) * np.sin(np.pi * x / .95) ** 1.3, a, g); y = u(.45); pose(np.sin(2 * np.pi * np.cumsum(900 + 500 * y / .45) / R) * np.sin(np.pi * y / .45) ** 2, a + 1.0, g * .22)
+def coq(a, g=.10): x = u(1.0); w = np.interp(x, [0, .12, .2, .34, .45, .8, 1.0], [620, 820, 700, 980, 1150, 1050, 640]); p = 2 * np.pi * np.cumsum(w * (1 + .02 * np.sin(2 * np.pi * 28 * x))) / R; pose(rev((np.sin(p) + .6 * np.sin(2 * p) + .4 * np.sin(3 * p)) * np.minimum(1, x / .03) * np.minimum(1, (1. - x) / .15) * (1 - .8 * np.exp(-((x - .16) / .03) ** 2)) , 1.8, .5), a, g)
+ambiance(7.2, 18.9, lambda d: .75 * vent(d) + neon(d, .012)); fouet(7.22, .5, .3); carillon(7.26, .20); coq(7.45, .10); [tch(x, .34) for x in np.arange(7.35, 9.8, .42)]; [ding(x, .05) for x in (7.9, 8.75, 9.4)]
+N_(2, 7.28); N_(3, 9.92); ronfle(10.0, .30); ronfle(11.3, .22); klic(10.62, .8); trompe(11.98, .12); pouf_(12.02, .35)
+dire(voix('v1'), 12.24, 1.42); fouet(12.35, .25); dire(voix('v2'), 13.75, 1.42); grince(14.70, .7, .10); rale(15.35, .3, .14, 70); KH('k2', 15.78); ding(16.98, .24); ding(17.06, .20); [klic(x, .4) for x in (17.0, 17.08)]
+klic(18.10, 1.0); pose(boum(150, .16, 24), 18.12, .9); ding(18.12, .24); ding(18.24, .20)
+# --- 2 h 59
+ambiance(18.9, 25.7, lambda d: .5 * vent(d) + .35 * machine(d, .03, .6)); grave(18.9, 21.9, .15); tch(18.95, .5); tch(19.28, .4); clac(19.50, .9); bip(19.52, .10, 880, .12); ronfle(18.95, .16)
+grince(19.95, .65, .16); [klic(x, .3) for x in np.arange(20.0, 20.5, .07)]; monstre('p1', 20.05, 1.5, .84); souffle(21.0, .2); KH('k3', 21.95); ronfle(24.75, .40); klic(25.18, .3); trompe(25.32, .10)
+# --- le couloir
+ambiance(25.7, 33.0, lambda d: .7 * vent(d) + neon(d, .010)); grave(25.7, 33.0, .13); [(tch(x, .42), klic(x + .02, .35)) for x in np.arange(25.80, 26.7, .11)]; grince(26.72, .5, .12); battement(27.05, .6)
+KH('k4', 27.36); clac(28.82, .4); neon_t = [gresil(x, .12, .20) for x in (28.80, 29.55, 30.20)]; [cogne(x, 44, .7) for x in (29.55, 30.20)]; N_(4, 30.06, 1.5); KH('k5', 31.46); klic(32.62, .5); souffle(32.35, .30); battement(32.75, .8)
+clac(33.0, .5); battement(33.30, .7)
+cris(33.80, (('c1', 1.0, 1.), ('c3', .8, .8), ('c4', 1.15, .7)), 1.05, .72); machoire(33.82, .7)
+# --- « t'es toute pâle »
+ambiance(34.7, 43.2, lambda d: .4 * vent(d) + neon(d, .012)); couic(34.82, .20, .35); KH('k6', 35.10); [couic(x, .09, .16) for x in (36.05, 36.45, 36.85)]
+# --- elle grandit
+montee(37.5, 1.0, .40, 60, 500); [crac(x, .5) for x in (37.6, 37.85, 38.05, 38.25)]; grave(37.5, 40.6, .22); rugit(37.65, 1.0, .40); [gresil(x, .14, .3) for x in (37.7, 38.1, 38.7, 39.4, 40.1)]
+monstre('p2', 38.62, 1.62, .72); cogne(38.62, 36, 1.0); tonnerre(38.62, .5, 1.4); verre_(39.08, .8, 26); debris(39.10, 6, .35)
+KH('k7', 40.68); fouet(41.78, .4, .25); glisse(41.80, .16); klic(42.55, .8); trompe(42.62, .10)
+# --- le salon des invités
+ambiance(43.2, 53.8, lambda d: neon(d, .010) + .25 * vent(d)); [pied(x, .45) for x in (43.25, 43.50)]; fouet(43.95, .6, .4)
+pose(br(.45, 180, 3200) * np.exp(-u(.45) * 9), 44.12, 1.1); plouf(44.12, .45); goutte(44.30, .4); cogne(44.12, 50, 1.0); verre_note_ = pose(verre_note(), 44.22, .03)
+N_(5, 44.66, 1.3); goutte(45.4, .25); N_(6, 46.88, 1.3); montee(47.85, 1.0, .22, 60, 400); battement(47.95, .8); battement(48.45, 1.0)
+# --- la claquette
+grave(48.95, 52.3, .20); cogne(49.0, 38, 1.1); lame(49.35, .30, .9); couic(49.25, .06, .3); tch(50.30, .9); lame(50.32, .36, .7); KH('k8', 50.66, 1.62); dire(voix('p4'), 52.34, 1.5); trompe(53.52, .12)
+fouet(53.92, 1.0, .35); ambiance(53.8, 58.62, lambda d: .5 * vent(d)); [(tch(x, .55), klic(x, .3)) for x in np.arange(53.85, 55.25, .125)]; [tch(x, .8) for x in np.arange(55.32, 56.45, .115)]
+[fouet(x, .30 + .02 * k0, .16) for k0, x in enumerate(np.arange(54.05, 57.5, .29))]; hurle('c4', 54.02, .34, .8); hurle('c4', 55.42, .26, .8); N_(7, 54.95, 1.36); N_(8, 56.74, 1.36); glisse(56.88, .22); crisse(57.55, .30, .14); battement(58.0, .5)
+frappe(58.72, 46, 2.3); cogne(58.73, 34, 2.0); clac(58.73, 1.5); pose(br(.10, 1200, 12000) * np.exp(-u(.10) * 34), 58.72, 1.8); pose(rev(br(.05, 700, 6000) * np.exp(-u(.05) * 50), 1.6, .7), 58.72, 1.0)
+# --- le matin
+ambiance(59.5, 63.2, lambda d: .15 * vent(d)); [piaille(x, .09, .05, 2600) for x in (59.55, 59.72, 60.9, 61.3, 62.0)]; carillon(59.5, .16); KH('k9', 59.55); dire(voix('p3'), 61.50, 1.5); fouet(62.58, .3, .25); pouf_(62.74, 1.0); pose(boum(90, .25, 14), 62.74, 1.0); goutte(62.80, .3)
+# --- l'annonce
+ambiance(63.2, 67.4, lambda d: .4 * vent(d)); grillon(63.2, 67.2, .028); [frotte(x, x + .05, .05, .55) for x in np.arange(63.25, 64.45, .085)]; tch(64.52, .5); clac(64.74, .8); KH('k10', 64.78); ding(66.02, .22); ding(66.10, .18); trompe(67.0, .13)
 M = np.tanh(M * 1.05); B = mixe(M, V, K); X = limite((B + V) * 1.35); X[-3000:] *= np.linspace(1, 0, 3000)
 if len(sys.argv) > 2: np.save(sys.argv[2], np.stack([B, V, K])[:, ::4].astype(np.float32))
 w = wave.open(sys.argv[1], 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(R); w.writeframes((X * 32767).astype(np.int16).tobytes())
