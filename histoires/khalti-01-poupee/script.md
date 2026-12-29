@@ -1,0 +1,15 @@
+# KHALTI, ép. 01 : La poupée à 2 euros (≈ 65 s)
+| Temps | Image | Texte |
+|---|---|---|
+| 0–3 | Nuit, Khalti tricote dans son lit, la poupée lève un couteau derrière elle | NARR : Cette poupée tue tous ceux qui l'achètent… / KHALTI : Elle était en promotion. |
+| 3–13 | Brocante, 6 h du matin, encore nuit bleue, lampe torche, vendeurs endormis dans leur camion | NARR : Six heures du matin. Khalti est déjà à la brocante. Même les vendeurs, ils dorment ! / VENDEUR : Trois euros… mais attention, madame, elle tue les gens. / KHALTI : Elle tue les gens ? Alors deux euros. |
+| 13–19 | 2 h 59, la tête de la poupée tourne | POUPÉE : À trois heures… tu meurs. / KHALTI : À trois heures, je dors. Viens à midi, tu manges. |
+| 19–29 | Noir, petits pas, sans lunettes | KHALTI : Inès ? Va te coucher, y a école. / NARR : Khalti… c'est pas Inès. / KHALTI : Attends, mes lunettes. → SCREAMER |
+| 29–33 | Silence | KHALTI : Oh… t'es toute pâle, toi. Tu manges pas ? |
+| 33–41 | La poupée devient géante | POUPÉE : JE SUIS TON PIRE CAUCHEMAR ! / KHALTI (mètre de couture) : Mahboula, va ! Bouge pas. Taille quarante-deux. |
+| 41–47 | Pied sale sur le canapé blanc, musique coupée | NARR : Non… pas le salon des invités. Même son mari, il a pas le droit de s'asseoir ! |
+| 47–56 | Elle enlève sa claquette ; virages, escalier, demi-tour, PAF | KHALTI : Ya l'hmara… Cours. / NARR : Elle a jamais raté personne. Demande à ses neveux ! |
+| 56–61 | Matin, tresses, pull tricoté, assiette énorme | KHALTI : Mange, t'as rien mangé. / POUPÉE : C'est ma quatrième assiette… |
+| 61–65 | Nuit, annonce « Poupée à donner. URGENT. » | KHALTI : À donner ? Mahboula ! Mets trois euros. |
+
+Voix essayées pour Khalti (ElevenLabs, eleven_v4, 1.08) : 1 Sawsan mS4cERRqrNy5Kmlx8Udf, 2 Noorah ckaeRWMtCV0u0pUT3wX1, 3 Ghizlane OfGMGmhShO8iL9jCkXy8, 4 Jahanara DCOSBwCoQcrLth8OVv5v. Ton : `[strong Algerian accent, bossy old auntie, annoyed]`.
