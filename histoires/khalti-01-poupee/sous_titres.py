@@ -13,7 +13,7 @@ T = [('n', 100.10, 101.10, 300, 'Ne laisse *jamais* ta main…'), ('n', 101.12, 
  ('n', 44.66, 46.80, BAS, 'Non… pas le salon/des *invités* !'), ('n', 46.88, 48.94, BAS, 'Même son *mari*, il a/pas le droit de s’asseoir !'), ('p', 50.66, 52.28, BAS, 'Ya l’*hmara*…/*Cours* !'), ('p', 52.34, 53.76, BAS, 'Euh… *pardon*, madame ?'),
  ('n', 54.95, 56.60, BAS, 'Elle a *jamais* raté/personne !'), ('n', 56.74, 58.50, BAS, 'Demande à ses *neveux* !'), ('p', 59.55, 61.34, BAS, 'Mange,/t’as *rien* mangé !'), ('p', 61.50, 63.10, BAS, 'C’est ma *quatrième*/assiette…'),
  ('p', 64.78, 66.02, 1640, 'À donner ? *Mahboula* !'), ('p', 66.04, 67.18, 1640, 'Mets *trois euros* !')]
-CARTES = [(7.24, 9.70, 330, 'LE MATIN MÊME', '6 H 00'), (18.94, 19.88, 330, 'LA NUIT SUIVANTE', '')]
+CARTES = [(7.24, 9.70, 330, 'LE MATIN MÊME', '6 H 00'), (18.94, 19.88, 330, 'CETTE NUIT-LÀ', '')]
 CPT = []
 from montage import ACC
 if ACC: T, CARTES = [q for q in T if q[1] >= 100], []
