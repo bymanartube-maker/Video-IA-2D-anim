@@ -29,9 +29,9 @@ const shadow = m => { m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.r
 
 // ---------------------------------------------------------------- monde
 const FinalShader = {
-  uniforms: { tDiffuse: { value: null }, time: { value: 0 }, vign: { value: .55 }, grain: { value: .045 }, chroma: { value: 0 }, flash: { value: 0 }, flashCol: { value: new THREE.Color('#ffffff') }, nb: { value: 0 }, seuil: { value: .42 }, flouR: { value: 0 }, flouC: { value: new THREE.Vector2(.5, .5) }, flouD: { value: new THREE.Vector2() }, vhs: { value: 0 }, vieux: { value: 0 }, lent: { value: new THREE.Vector4(.5, .5, 0, .3) } },
+  uniforms: { tDiffuse: { value: null }, time: { value: 0 }, vign: { value: .55 }, grain: { value: .045 }, chroma: { value: 0 }, flash: { value: 0 }, flashCol: { value: new THREE.Color('#ffffff') }, nb: { value: 0 }, gris: { value: 0 }, seuil: { value: .42 }, flouR: { value: 0 }, flouC: { value: new THREE.Vector2(.5, .5) }, flouD: { value: new THREE.Vector2() }, vhs: { value: 0 }, vieux: { value: 0 }, lent: { value: new THREE.Vector4(.5, .5, 0, .3) } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float time, vign, grain, chroma, flash, nb, seuil; uniform vec3 flashCol; uniform float flouR, vhs, vieux; uniform vec2 flouC, flouD; uniform vec4 lent; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float time, vign, grain, chroma, flash, nb, gris, seuil; uniform vec3 flashCol; uniform float flouR, vhs, vieux; uniform vec2 flouC, flouD; uniform vec4 lent; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
     void main(){ vec2 d = vUv - .5; vec2 o = d * chroma * .012, uv = vUv;
       if (lent.z != 0.) { vec2 q = (uv - lent.xy) * vec2(1., 1.7778); float r = length(q) / lent.w; uv += (lent.xy - uv) * lent.z * exp(-r * r) ; }                      // lentille : l'image est aspirée (+) ou soufflée (-)
@@ -43,6 +43,7 @@ const FinalShader = {
       if (vhs > 0.) { c = mix(c, vec3(dot(c, vec3(.33))), .35 * vhs); c *= 1. - vhs * .16 * step(.5, fract(vUv.y * 240.)); float b = fract(vUv.y * 1.3 - time * 1.9), ba = smoothstep(.10, .0, abs(b - .5) - .02); c = mix(c, vec3(.92, .95, 1.), vhs * ba * step(.80, h(vec2(floor(vUv.x * 90.), floor(vUv.y * 480.) + floor(time * 30.))))); }
       c *= 1. - vign * smoothstep(.25, .85, length(d * vec2(1., .62)) * 1.25);
       c += (h(vUv * 1000. + time) - .5) * grain;
+      if (gris > 0.) { float l = dot(c, vec3(.32, .58, .10)); c = mix(c, vec3(smoothstep(.02, .88, l)), gris); }
       if (nb > .5) { float l = dot(c, vec3(.32, .58, .10)), k = smoothstep(seuil - .03, seuil + .03, l), rg = step(.62, c.r) * step(c.g, .16) * step(c.b, .24); if (nb > 1.5) k = 1. - k; c = mix(vec3(k), vec3(.93, .03, .10), rg); }   // planche manga : noir, blanc, rouge pur
       c = mix(c, flashCol, flash);
       gl_FragColor = vec4(c, 1.); }`,
