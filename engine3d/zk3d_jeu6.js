@@ -9,6 +9,9 @@ const E = (lg, ld, tilt, bas, sg, sd, w, h, rot, mx, my, sou, asy, look, tete, p
 // JE-M'EN-FOUS : sourcils plats posés bas sur les yeux (arc ≈ 0), paupières lourdes, bouche molle
 const F = (l, look, tete, o = {}) => E(l, l, .02, .12, [-.0185, .17], [-.0185, .17], o.w ?? .0110, .0018, o.rot ?? 0, o.mx ?? .002, 0, o.sou ?? -.06, o.asy ?? 0, look, tete, { arc: .12 });
 export const JEU = {
+  // MAMIE : paupières tombantes de fatigue, sourcils détendus, lèvres rentrées un peu de travers ; rien ne l'impressionne
+  mamie:    E(.62, .70, -.10, .10, [.002, -.16], [.004, -.12], .0105, .0017, -.05, -.004, .001, -.22, -.35, [-.10, -.35], [.02, 0, .05]),
+  mamieY:   E(.52, .74, -.06, .10, [.007, -.10], [-.002, .06], .0100, .0018, .08, .005, .001, -.30, .4, [.50, -.15], [0, .05, .08]),
   jmenfous: F(.58, [0, -.45], [0, 0, 0]),
   mou:      F(.68, [.10, -.70], [.05, .03, .06], { w: .0092, sou: -.12 }),
   vague:    F(.60, [.75, -.40], [-.02, .10, .04], { mx: .005, rot: .06 }),
@@ -41,6 +44,6 @@ export function etat6(t, v = {}) { const [e, x, B] = base(t, v, .15, back); e.lg
   const p = Math.floor(t / .62); e.lx += (v.look?.[0] || 0) + .07 * bruit(p); e.ly += (v.look?.[1] || 0) + .05 * bruit(p + 40);
   // syllabes : la bouche saute d'une forme à l'autre (≈ 45 ms de passage), sourcils qui accentuent
   if (v.mots) { let j = -1; while (j + 1 < v.mots.length && t >= v.mots[j + 1][0]) j++; const M = z => z < 0 || z >= v.mots.length || !SONS[v.mots[z][1]] ? [e.w, e.h, e.rot, 0] : SONS[v.mots[z][1]]; if (j >= 0 && (SONS[v.mots[j][1]] || t - v.mots[j][0] < .06)) { const a = M(j - 1), b = M(j), k = doux((t - v.mots[j][0]) / .05), s = e.mx < 0 ? -1 : 1; e.w = mel(a[0], b[0], k); e.h = mel(a[1], b[1], k); e.rot = mel(a[2], b[2], k) * s; e.mx += mel(a[3], b[3], k) * s; e.sou *= .45; const acc = cl(e.h / .012) * .0022 * e.arc; e.sgy += acc; e.sdy += acc; } }
-  if (v.mache) { const m = Math.sin(t * 19), n2 = Math.sin(t * 9.5); e.mx += .0045 * n2; e.my += -.0022 * Math.abs(m); e.rot += .16 * n2; e.w *= .92 + .10 * m; e.sou += .15 * n2; e.sgy += .0012 * m; e.sdy += .0012 * m; }
+  if (v.mache) { const lt = v.mache === 'lent' ? .36 : 1, m = Math.sin(t * 19 * lt), n2 = Math.sin(t * 9.5 * lt); e.mx += .0045 * n2; e.my += -.0022 * Math.abs(m); e.rot += .16 * n2; e.w *= .92 + .10 * m; e.sou += .15 * n2; e.sgy += .0012 * m; e.sdy += .0012 * m; }
   return e; }
-export function pose6(t, v = {}) { const [e] = base(t, v, .30, back), a = [e.rx, e.ry, e.rz]; if (v.mots) for (const [q, s] of v.mots) { const x = t - q; if (x > 0 && x < .26 && 'aAor'.includes(s)) a[0] += (s === 'A' ? .050 : .026) * Math.sin(Math.PI * x / .26); } if (v.mache) { a[0] += .020 * Math.sin(t * 19); a[2] += .016 * Math.sin(t * 9.5); } return a; }
+export function pose6(t, v = {}) { const [e] = base(t, v, .30, back), a = [e.rx, e.ry, e.rz]; if (v.mots) for (const [q, s] of v.mots) { const x = t - q; if (x > 0 && x < .26 && 'aAor'.includes(s)) a[0] += (s === 'A' ? .050 : .026) * Math.sin(Math.PI * x / .26); } if (v.mache && v.mache !== 'lent') { a[0] += .020 * Math.sin(t * 19); a[2] += .016 * Math.sin(t * 9.5); } return a; }

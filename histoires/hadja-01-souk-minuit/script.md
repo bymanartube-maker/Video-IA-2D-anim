@@ -2,6 +2,7 @@
 Décor `engine3d/zk3d_souk.js`, jnoun `engine3d/zk3d_marchand.js`, auras `engine3d/zk3d_aura.js`, essai d'images `histoires/_test-souk/`.
 
 | Temps | Image | Texte |
+L'Hadja : démarche `z.mamie` (vitesse `z.vMamie`), visage au repos `mamie` / `mamieY`, `z.lunettes(-.14)` (lunettes glissées sur le nez).
 |---|---|---|
 | 0–5 | Le Marchand (2,5 m, 4 bras, aura violette) penché sur elle | Narrateur : « Elle négocie le prix… avec un JNOUN ! » / Marchand : « Donne-moi… ton OMBRE ! » / L'Hadja : « Deux euros. Et tu m'mets un sac. » |
 | 5–12 | Ruelle vide, elle boite avec sa canne | N : « Une heure avant, minuit. Elle a plus de cumin. » / H : « Pas d'cumin, pas d'couscous. » / N : « Alors elle entre dans un souk… qui n'existe que la nuit ! » |
