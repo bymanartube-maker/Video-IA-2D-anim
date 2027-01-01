@@ -2,7 +2,7 @@
 
 Film d'horreur à l'envers : le jnoun se cache, la mamie le cherche.
 
-1. **Sous le lit.** Un jnoun énorme tremble. CLAC, une claquette se pose derrière lui. Jnoun : « Elle m'a trouvé… » La canne passe, puis silence. Il souffle. L'Hadja est allongée à côté de lui : « T'as vu la poussière, là-dessous ? » Il hurle.
+1. **Sous le lit.** Noir, lampe torche. Un visage de cadavre, un doigt sur la bouche : « Chuuut… Elle va nous trouver. » CLAC, gros plan sur la claquette. Il panique, ses yeux cherchent partout. Silence, il ferme les yeux. L'Hadja est allongée à côté de lui : « T'as vu la poussière, là-dessous ? » Il hurle, la mâchoire se décroche.
 2. **Le placard.** Il s'enferme. Narrateur, tout bas : « Dans le placard, elle le trouvera jam… » L'Hadja, entre les manteaux : « Chut. Tu froisses mes affaires. »
 3. **Le frigo.** Il ouvre pour se cacher dedans. Elle y est déjà, une gamelle à la main : « Ferme, tu fais sortir le froid ! »
 4. **Le couloir.** La porte de sortie s'éloigne, les ampoules éclatent une par une. Clac… clac… Aura rouge au fond. Noir. Elle est juste devant lui.

@@ -5,7 +5,7 @@ from montage import vers
 BAS = 1560
 # (n = narrateur, p = personnage ; début ; fin ; hauteur ; texte, *mot* = rouge, / = retour à la ligne)
 # TikTok cache le haut (y < 260) et le bas (y > 1500) : tout le texte reste entre les deux
-T = [('p', 1.05, 2.12, 1400, 'Elle m’a *trouvé*…'), ('p', 5.0, 6.72, 1400, 'T’as vu la *poussière*,/là-dessous ?')]
+T = [('p', .08, .80, 1440, 'Chuuut…'), ('p', .82, 1.98, 1440, 'Elle va nous *trouver*.'), ('p', 5.25, 6.97, 1400, 'T’as vu la *poussière*,/là-dessous ?')]
 CARTES = []
 TR = []
 CPT = []
