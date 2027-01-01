@@ -4,14 +4,13 @@ import sys, re
 from montage import vers
 BAS = 1560
 # (n = narrateur, p = personnage ; début ; fin ; hauteur ; texte, *mot* = rouge, / = retour à la ligne)
-T = [('p', .35, 1.48, 1640, '*Ti… cket…*'), ('p', 1.55, 2.45, 1690, 'J’*dors*.'), ('p', 2.85, 3.86, 1690, '*TICKET !!!*'), ('p', 4.0, 5.6, 1690, 'Oh ! Tu *postillonnes* !'),
- ('n', 5.80, 6.55, 1690, '*Minuit et quart* !'), ('n', 6.57, 7.45, 1690, 'Le *dernier métro* !'), ('n', 7.47, 9.36, 1690, 'Tous ceux qui fraudent/finissent *DANS LES MURS* !'), ('p', 9.45, 10.86, 1690, 'On avait *sauté*/le portique…'), ('p', 10.95, 11.85, 1690, 'Moi, j’*saute* plus rien.'), ('p', 11.87, 12.86, 1690, 'J’ai mal au *genou*.'), ('p', 12.95, 14.05, 1690, 'Tiens, ma *carte*.'), ('p', 14.30, 15.50, 1690, '*PÉRIMÉE !!!*'),
- ('n', 15.65, 17.75, 1690, 'Oh là là ! Toute la rame/*se lève* !'), ('p', 17.85, 18.72, 1690, 'Ah bah, *enfin* !'), ('p', 18.74, 20.12, 1690, 'Quelqu’un qui m’laisse/la *place* !'), ('p', 20.40, 21.95, 300, '*PLACE*/*PRIORITAIRE !!!*'), ('n', 24.30, 25.75, 330, 'À *SOIXANTE-DIX-HUIT*/ans ?!'),
- ('n', 30.25, 32.05, 1690, 'Attends… elle mange/une *CLÉMENTINE* ?!'), ('p', 32.15, 32.72, 1690, '*Skout* !'), ('p', 32.74, 33.7, 1690, 'T’en veux *une* ?'),
- ('p', 44.60, 46.35, 1690, 'C’était ma seule/*belle photo*…'), ('p', 46.37, 47.42, 1690, 'ya l’*hmar* !'), ('p', 57.90, 59.10, 260, '*TERMINUS !!!*'), ('p', 59.50, 60.70, 260, 'Tout l’monde *descend* !'),
- ('p', 64.50, 66.20, 1690, 'Mais… c’est *où*, ici ?'), ('p', 66.35, 67.66, 1690, 'J’me suis trompée/de *sens*.'), ('p', 67.90, 69.95, 1690, 'Oh non !/*Encore elle !*'), ('n', 70.10, 71.10, 1690, 'Et toi, t’as déjà/*fraudé* ?'), ('n', 71.12, 71.98, 1690, 'Dis-le en *comm*…'), ('p', 72.10, 72.85, 1690, 'Et toi, l’*micro*…'), ('p', 72.87, 74.05, 1690, 'Il est où, ton *ticket* ?'), ('n', 74.20, 75.2, 1690, '*Euh…*')]
-CARTES = [(5.80, 7.5, 300, '', 'LIGNE 13 ½')]
-TR = [(32.15, 32.72, 1762, 'tais-toi'), (46.37, 47.42, 1762, 'espèce d’âne')]
+T = [('p', .15, 2.05, 1690, 'Ma fille,/y’a un *os*, là.'), ('p', 3.05, 3.76, 1690, '…Y’*avait*.'), ('p', 3.88, 5.28, 1690, 'Elle est *parfaite*,/maman !'),
+ ('n', 5.50, 6.42, 1690, '*PAS DE REFLET !*'), ('n', 6.44, 7.38, 1690, 'Le *jnoun*, c’est *ELLE* !'), ('p', 7.45, 7.98, 1690, '*Skout*.'), ('p', 8.0, 9.35, 1690, 'Elle est *sale*,/la cuillère.'),
+ ('p', 9.80, 11.62, 1690, 'Bouge pas maman,/j’*débarrasse*.'), ('p', 11.75, 12.75, 1690, 'Mon fils…'), ('p', 12.77, 14.42, 1690, 'il a *JAMAIS*/*débarrassé*.'), ('p', 15.55, 17.25, 1690, '*MAMAAAN !!!*'),
+ ('p', 18.55, 19.85, 260, 'Il est *où*,/mon *fils* ?!'), ('n', 21.45, 23.02, 1690, 'Attends… elle a pris/la *NAPPE* ?!'), ('p', 23.10, 23.72, 1690, 'Bah oui.'), ('p', 23.74, 24.72, 1690, 'C’est *moi*/qui l’ai *repassée*.'),
+ ('p', 26.05, 28.18, 1690, 'Mais je fais/la *vaisselle* AUSSI !'), ('p', 28.30, 29.45, 1690, '*MENTEUR !!!*'), ('p', 33.10, 34.80, 1690, 'Maman…/il reste à *manger* ?'), ('p', 34.95, 35.45, 1690, 'Ah.'), ('p', 35.47, 36.58, 1690, 'Lui, c’est *l’vrai*.'), ('p', 37.75, 39.15, 1690, 'Bah quoi ?/J’ai *faim* !')]
+CARTES = []
+TR = [(7.45, 7.98, 1762, 'tais-toi')]
 CPT = []
 h = lambda s: f'{int(s // 3600)}:{int(s // 60) % 60:02d}:{s % 60:05.2f}'
 FS, PAS = 84, 68   # taille, écart entre les deux lignes (serré)

@@ -1,4 +1,4 @@
-# Son de L'Hadja ép. 04 : le dernier métro (synthèse + voix) : python3 son.py sortie.wav bus.npy
+# Son de L'Hadja ép. 05 : la fiancée (synthèse + voix) : python3 son.py sortie.wav bus.npy
 import sys
 from montage import vers, FIN
 D9 = FIN; src = open('../_test-baston/son.py').read(); exec(src[:src.index('# musique')].replace('D = 31.2', f'D = {D9}')); exec(src[src.index('def crac('):src.index('crac(.13')]); rz = np.random.default_rng(3); exec(src[src.index('def eclairs('):src.index('eclairs(14.0')])
@@ -149,54 +149,35 @@ def faience(a, g=1.): verre_(a, .7 * g, 16); [pose(br(.05, 1500, 9000) * np.exp(
 def sonnerie(a, d, g=.16): x = u(d); w = (x * 24 % 1) < .5; pose((np.sin(2 * np.pi * 1870 * x) + .7 * np.sin(2 * np.pi * 2490 * x) + .4 * np.sin(2 * np.pi * 3910 * x)) * (.35 + .65 * w) * np.minimum(1, x / .01) * np.minimum(1, (d - x) / .08), a, g)
 def cloche(a, g=.6): x = u(1.6); pose(rev(sum(np.sin(2 * np.pi * f * x) * np.exp(-x * q) * k for f, q, k in ((196, 2, 1), (393, 2.6, .8), (587, 3.4, .6), (990, 5, .5), (1630, 8, .3))), 1.4, .3), a, g)
 def corne(a, d=1., g=.28): x = u(d); pose(rev(np.tanh(1.5 * sum(np.sin(2 * np.pi * f * x + .3 * np.sin(2 * np.pi * 6 * x)) for f in (233, 277, 349))) * np.minimum(1, x / .05) * np.minimum(1, (d - x) / .15), 1.6, .4), a, g)
+# --- cuisine : os croqué, assiettes, nappe
+def croc(a, g=1.): os_(a, 1.2 * g); os_(a + .07, .9 * g); klic(a, .9 * g); pose(boum(150, .14, 24), a, 1.1 * g); pose(br(.10, 800, 8000) * np.exp(-u(.10) * 32), a + .02, .9 * g); [klic(a + .12 + .05 * k0, .25 * g) for k0 in range(4)]
+def mache_(a, b, g=.22, e=.26): [(crac(x, g), klic(x + .05, g * .5)) for x in np.arange(a, b, e)]
+def assiette(a, g=.3): x = u(.5); f0 = rng.uniform(1500, 2100); pose(sum(np.sin(2 * np.pi * f0 * r0 * x) * np.exp(-x * q) for r0, q in ((1, 14), (2.32, 20), (4.1, 30))) * .5, a, g); klic(a, g * .6)
+def linge(a, g=1.): fouet(a, .9 * g, .34); pose(br(.10, 500, 7000) * np.exp(-u(.10) * 36), a, 1.1 * g); pose(boum(120, .16, 20), a, .9 * g)
+amb_ = lambda a, b, g=1.: ambiance(a, b, lambda d: g * (1.3 * salle(d) + .35 * vent(d)))
 # --- ACCROCHE
-rame(0, 5.7, .75); grave(0, 2.8, .20); cogne(0, 46, 1.2); ronfle(.02, .30); rale(.15, .5, .2); monstre('c1', .35, 1.7, .80); os_(.45, .5); os_(.62, .5); klic(.30, .5); gresil(1.0, .3, .16)
-fouet(1.5, .5, .2); KH('h1', 1.55, 1.66); rale(2.2, .32, .24); couic(1.75, .06, .4)
-portes(2.60, 1.4, .18); cris(2.84, (('x1', 1.0, .8), ('c2', 1.15, .7)), 1.0, .95); monstre('c2', 2.85, 1.9, .82); aura_(2.55, 3.9, .16); rugit(3.35, .5, .3); feuilles(2.9, 3.9, .08)
-KH('h2', 4.0, 1.70); [goutte(x, .34) for x in (3.98, 4.2, 4.5, 4.62, 5.05, 5.2)]; rale(5.2, .42, .2)
-# --- LA LIGNE 13 ET DEMI
-fouet(5.68, .7, .35); tunnel(5.7, 7.6, .9); corne(6.55, .85, .10); fouet(6.95, 1.1, .5); cogne(6.92, 40, 1.2); KH('n1', 5.80, 1.52); rame(7.6, 15.6, .55); grave(7.6, 10.9, .13); [couic(x, .05, .4) for x in (7.8, 8.4, 8.95)]; tape(7.7, 9.35, .28)
-couic(9.38, .07, .3); KH('p1', 9.45, 1.62); tape(9.5, 10.8, .18); fouet(10.88, .5, .2); KH('h3', 10.95, 1.66); KH('h4', 12.95, 1.66); papier(12.92, .4); ding(13.12, .22); carillon(13.14, .08)
-clac(14.30, .9); gresil(14.12, .2, .2); sonnerie(14.28, .25, .08); monstre('c3', 14.30, 1.9, .82); cogne(14.32, 36, 1.8); aura_(14.1, 15.6, .16); machoire(15.15, .5)
-# --- TOUTE LA RAME
-fouet(15.58, .6, .3); rame(15.6, 27.9, .7, .5); grave(15.6, 20.2, .17); aura_(15.7, 20.2, .13); [(pose(br(.08, 1200, 7000) * np.exp(-u(.08) * 40), x, .6), klic(x + .03, .5)) for x in np.arange(15.75, 17.6, .16)]; KH('n2', 15.65, 1.55); [rale(x, .5, .2, 58) for x in (16.4, 17.1, 18.4, 19.3)]
-KH('h5', 17.85, 1.68); fouet(17.95, .4, .25); [klic(x, .35) for x in (18.6, 19.0, 19.5, 19.9)]
-fouet(20.30, .7, .3); KH('h6', 20.40, 1.90); frappe(20.98, 34, 2.7); cogne(20.98, 28, 2.4); tonnerre(21.0, .8, 1.5); montee(20.45, .5, .3, 70, 600); aura_(20.2, 22.2, .17); [faience(21.15 + .13 * k0, .5) for k0 in range(3)]
-for x in (22.30, 22.50, 22.70, 22.90): frappe(x, 60, 1.3); faience(x, 1.0)
-debris(23.0, 8, .35)
-[fouet(23.46 + .27 * k0, .9, .3) for k0 in range(4)]; bullet(24.4, .85, .5); [(frappe(x, 62, 1.4), faience(x + .02, .9)) for x in (23.58, 23.72, 24.62, 25.32, 25.62, 25.9)]; [fouet(25.2 + .17 * k0, .9, .22) for k0 in range(6)]; KH('n6', 24.30, 1.70); lame(23.45, .15, .5)
-crisse(26.22, 1.1, .16); [(frappe(x, 66, 1.4), faience(x + .01, .9)) for x in (26.58, 26.78, 26.96, 27.16)]; fouet(26.3, .8, .3)
-fouet(27.62, .6, .3); clac(27.92, 1.6); sonnerie(27.94, 1.3, .20); crisse(27.98, 1.6, .30); pschit(28.0, 1.2, .35); tonnerre(28.1, .4, 1.2)
-for k0 in range(5): x = 28.70 + .13 * k0; frappe(x, 58 - 3 * k0, 1.5); faience(x, .6); klic(x, .6)
-hurle('c5', 28.85, .20, .5); couic(29.45, .09, .6)
-# --- LA CLÉMENTINE
-salle_ = lambda a, b: ambiance(a, b, lambda d: 1.4 * salle(d) + .6 * vent(d)); salle_(30.2, 35.2); goutter(30.3, 33.6, .10, .7); [papier(x, .22, .2) for x in (30.35, 30.8, 31.2, 31.6)]; KH('n3', 30.25, 1.55); [(goutte(x, .15)) for x in (31.0, 31.75)]; KH('h7', 32.15, 1.70); fouet(32.08, .35, .2); goutte(32.8, .2)
-# --- LE CONTRÔLEUR
-grave(33.6, 35.2, .24); [pied(x, .7) for x in (33.82, 34.02)]; frappe(34.18, 36, 2.6); cogne(34.18, 30, 2.2); debris(34.2, 12, .7); lame(34.20, .2, .6); rugit(34.25, .6, .28); os_(34.62, .7); os_(34.78, .7); fouet(34.95, 1.1, .35)
-tunnel(35.2, 43.4, .8); aura_(35.2, 43.4, .13); cogne(35.72, 34, 2.0); tonnerre(35.72, .5, 1.4); rale(36.1, .6, .24); lame(36.5, .12, .5); battement(36.45, .8)
-[klic(37.32 + .035 * k0, .5) for k0 in range(9)]; couic(37.3, .14, .4); fouet(37.52, 1.3, .3); machoire(37.62, 1.0); rugit(37.4, .7, .32); fouet(38.35, .6, .4); [klic(38.2 + .05 * k0, .35) for k0 in range(8)]
-for k0 in range(11): x = 38.98 + .15 * k0; klic(x, .9); lame(x, .15, .25); fouet(x, .5, .14); pose(boum(120, .1, 26), x, .7)
-rugit(39.6, .8, .2); fouet(40.75, .8, .35); fouet(41.15, .9, .5); cloche(41.22, .75); frappe(41.22, 40, 2.6); os_(41.25, 1.); debris(41.25, 6, .4); hurle('c5', 41.35, .16, .4)
-rale(42.0, .5, .25); papier(42.05, .3); pose(br(.30, 1500, 11000) * np.sin(np.pi * u(.30) / .30) ** .5, 42.56, 1.3); papier(42.62, .8, .3); cogne(42.62, 40, 1.5); machoire(43.0, .4)
-# --- LA PHOTO
-bullet(43.4, 1.1, .5); battement(43.55, .9); battement(44.05, 1.); [papier(x, .16, .3) for x in (43.6, 43.95, 44.25)]; ambiance(43.4, 47.5, lambda d: .5 * vent(d)); KH('h8', 44.60, 1.72); aura_(45.0, 47.5, .12); montee(46.4, 1.05, .42, 50, 750); battement(45.9, .8)
-cogne(47.5, 28, 2.5); tonnerre(47.5, .9, 1.8); aura_(47.5, 50.9, .22); ambiance(47.5, 49, lambda d: feu(d) * 1.3 + .8 * vent(d)); [gresil(x, .16, .34) for x in (47.65, 47.95, 48.3, 48.65)]; tunnel(47.5, 50.9, .7)
-for k0 in range(5): x = 49.0 + .32 * k0; fouet(x + .02, .9, .2); griffe_(x + .06, .5); frappe(x + .08, 58, 1.7); klic(x + .08, .8)
-hurle('c5', 49.4, .20, .5); frappe(50.62, 34, 2.4); fouet(50.72, 1.0, .3); hurle('c5', 50.62, .22, .6)
-# --- LA RAME VIVANTE
-frappe(50.92, 40, 2.2); cogne(50.92, 34, 1.8); [gresil(x, .2, .3) for x in (51.15, 51.4, 51.65)]; montee(51.25, .6, .4, 60, 500); portes(51.62, 1.6, .2); rugit(51.85, 1.1, .55); rex_(51.88, 1.1, .55); crisse(51.9, .8, .14); [cogne(x, 44, 1.4) for x in (52.10, 52.32)]; aura_(51.85, 57.6, .16); grave(51.8, 57.6, .22)
-[tch(x, .5) for x in (53.15, 53.75, 54.35)]; [pied(x, .55) for x in (53.3, 53.7, 54.1, 54.5)]; rame(53, 56.3, 1.1, .34); corne(53.9, .8, .14)
-corne(54.8, 1.4, .26); rex_(54.9, 1.4, .75); rugit(55.2, 1.0, .45); montee(55.3, .95, .45, 70, 900); crisse(55.4, .8, .16)
-pose(br(.18, 900, 8000) * np.exp(-u(.18) * 12), 56.30, .6); battement(56.60, .9); montee(56.9, .62, .4, 50, 900)
-frappe(57.62, 28, 3.0); cogne(57.62, 25, 2.6); tonnerre(57.65, 1.0, 1.9); KH('h9', 57.90, 1.95); crisse(57.7, 1.7, .32); aura_(57.6, 61.2, .18); [gresil(x, .2, .3) for x in (57.9, 58.3, 58.7)]; debris(57.7, 12, .6); pschit(58.4, .9, .3)
-KH('h10', 59.50, 1.80); [(frappe(x, 40, 2.0), roule(x, x + .15, .5), os_(x, .9)) for x in (59.46, 59.62, 59.78)]; [portes(60.12 + .05 * k0, .8, .1) for k0 in range(3)]; faience(60.18, .8); crisse(59.6, .5, .15)
-grince(61.25, 1.2, .16); hurle('c5', 61.3, .20, .6); pose(np.sin(2 * np.pi * np.cumsum(520 - 440 * u(1.1) / 1.1) / R) * (1 - u(1.1) / 1.1), 61.3, .14); pschit(61.7, .8, .3); [goutte(x, .3) for x in (61.7, 61.95, 62.2)]; clac(62.2, .6)
-# --- TERMINUS
-salle_(62.6, 67.7); faience(62.6, 1.1); faience(62.68, .7); ding(62.62, .24); carillon(62.7, .14); ambiance(62.65, 64.4, lambda d: 1.1 * foule_(d)); [tape_ for tape_ in [tape(62.9, 64.3, .25)]]
-KH('h11', 64.50, 1.66); [tch(x, .4) for x in (64.6, 65.3)]; KH('h12', 66.35, 1.68); couic(66.3, .04, .3); trompe(67.35, .07)
-fouet(67.68, .5, .3); rame(67.7, 74.1, .55); KH('c4', 67.90, 1.55); [tch(x, .55) for x in (67.8, 68.5, 69.2)]; couic(69.75, .05, .25); pouf_(70.05, .4); KH('n4', 70.10, 1.52); [klic(x, .15) for x in np.arange(70.1, 71.8, .13)]
-KH('h13', 72.10, 1.72); tch(72.75, .4); lame(72.75, .12, .5); aura_(72.8, 75.4, .17); cogne(73.2, 40, .8)
-gresil(74.12, .3, .3); grave(74.1, 75.4, .22); KH('n5', 74.20, 1.55); [tch(x, .7) for x in (74.3, 74.75)]; battement(74.55, 1.); montee(74.6, .72, .38, 50, 800); clac(75.34, 1.6); cogne(75.34, 40, 1.5)
-M = np.tanh(M * 1.05); B = mixe(M, V, K); X = limite((B + V) * 1.35); X[-3000:] *= np.linspace(1, 0, 3000)
+amb_(0, 5.35); assiette(.02, .22); KH('h1', .15, 1.72); mache_(1.05, 2.0, .05); croc(2.27, 1.5); cogne(2.27, 46, 1.0); mache_(2.5, 3.0, .22); KH('h2', 3.05, 1.72); mache_(3.72, 3.86, .1); KH('f1', 3.88, 1.50); couic(5.0, .05, .3)
+# --- LA CUILLÈRE
+fouet(5.33, .5, .25); [gresil(x, .18, .36) for x in (5.36, 5.50, 5.86)]; ambiance(5.35, 9.75, lambda d: neon(d, .028) + .5 * vent(d)); grave(5.35, 9.75, .15); KH('n1', 5.50, 1.55); lame(6.36, .10, .6); gresil(6.72, .2, .25)
+KH('h3', 7.45, 1.72); [couic(x, .07, .11) for x in np.arange(7.82, 8.68, .12)]; ding(8.88, .20); lame(8.86, .12, .6); battement(8.85, .7); gresil(9.16, .14, .3); rale(9.14, .5, .36); cogne(9.16, 34, 1.3)
+# --- IL DÉBARRASSE
+fouet(9.73, .5, .2); amb_(9.75, 14.45, .8); KH('f2', 9.80, 1.50); [assiette(x, .18) for x in (9.95, 10.3, 10.75, 11.2, 11.5)]; cogne(11.66, 40, 1.1); KH('h4', 11.75, 1.72); grave(11.7, 15.45, .22); [battement(x, .55 + .12 * k0) for k0, x in enumerate((12.0, 12.7, 13.4, 14.0))]
+[pied(x, .25) for x in (14.5,)]; [assiette(x, .10) for x in (14.52, 14.8)]; [os_(14.72 + .09 * k0, .45) for k0 in range(6)]; couic(14.92, .12, .45); [gresil(x, .12, .3) for x in (14.97, 15.13)]; clac(15.42, .5)
+cris(15.50, (('x1', 1.0, .8), ('c2', 1.15, .7)), 1.0, 1.1); monstre('j1', 15.55, 1.9, .84); rugit(15.7, 1.5, .34); aura_(15.5, 18.5, .18); machoire(15.52, .8); rale(16.9, .4, .25)
+cogne(17.32, 38, 1.4); [assiette(17.4 + .11 * k0, .26) for k0 in range(8)]; rugit(17.4, .9, .30); grave(17.3, 19.9, .2); mache_(17.75, 18.4, .14)
+# --- LA NAPPE
+cogne(18.50, 30, 2.3); tonnerre(18.5, .8, 1.5); aura_(18.5, 19.95, .22); montee(18.5, .4, .25, 60, 500); KH('h5', 18.55, 1.90); tch(18.62, .9)
+ambiance(18.5, 31.7, lambda d: .5 * vent(d)); aura_(19.95, 23.05, .13); [(fouet(20.05 + .17 * k0, .8, .24), assiette(20.0 + .17 * k0, .22)) for k0 in range(7)]; linge(20.46, 1.8); cogne(20.48, 46, 1.3); fouet(20.9, .9, .4)
+[(assiette(21.48 + .12 * k0, .34), lame(21.48 + .12 * k0, .07, .25)) for k0 in range(8)]; [fouet(21.5 + .28 * k0, .5, .3) for k0 in range(6)]; KH('n2', 21.45, 1.62)
+KH('h6', 23.10, 1.74); papier(23.5, .16, .25); [pouf_(x, .25) for x in (23.75, 24.2)]
+fouet(24.95, 1.2, .4); linge(25.05, .9); [fouet(25.2 + .09 * k0, .8, .16) for k0 in range(3)]; linge(25.32, 1.8); frappe(25.32, 50, 1.6); couic(25.4, .14, .4); hurle('c5', 25.42, .16, .4)
+monstre('j2', 26.05, 1.85, .84); ding(26.35, .14); ding(27.45, .14); [couic(x, .05, .2) for x in (26.9, 27.8)]; grave(26, 28.2, .12)
+cogne(28.25, 30, 2.4); tonnerre(28.25, .8, 1.4); aura_(28.25, 29.45, .22); KH('h7', 28.30, 1.98); montee(28.7, .74, .42, 60, 950); cloche(28.34, .25); fouet(29.2, 1.0, .4)
+frappe(29.52, 28, 3.0); cogne(29.52, 25, 2.6); cloche(29.52, .8); faience(29.54, .9); tonnerre(29.6, .9, 1.4); hurle('c5', 29.75, .22, .5)
+fouet(30.45, 1.1, .35); frappe(30.65, 46, 2.0); verre_(30.66, 1.5, 34); faience(30.68, 1.0); hurle('c5', 30.72, .20, .9); pose(np.sin(2 * np.pi * np.cumsum(1500 - 1000 * u(.6) / .6) / R) * np.sin(np.pi * u(.6) / .6), 30.72, .10); ding(31.38, .20); carillon(31.4, .10)
+# --- LE VRAI
+amb_(31.7, 40.3); [tch(x, .5) for x in (31.75, 32.1)]; grince(32.15, .5, .18); clac(32.55, .5); KH('f3', 33.10, 1.58); KH('h8', 34.95, 1.72); tch(36.35, .35); croc(36.72, 1.4); fouet(37.0, .6, .25); mache_(37.35, 37.72, .2); KH('m1', 37.75, 1.56)
+gresil(38.95, .2, .32); cogne(38.98, 34, 1.2); lame(38.98, .12, .6); grillon(39.35, 40.1, .05); clac(40.17, 1.2)
+M = np.tanh(M * 1.05); B = mixe(M, V, K); X = limite((B + V) * 1.18); X[-3000:] *= np.linspace(1, 0, 3000)
 if len(sys.argv) > 2: np.save(sys.argv[2], np.stack([B, V, K])[:, ::4].astype(np.float32))
 w = wave.open(sys.argv[1], 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(R); w.writeframes((X * 32767).astype(np.int16).tobytes())
