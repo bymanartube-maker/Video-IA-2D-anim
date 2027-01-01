@@ -1,4 +1,4 @@
-# Descends pas (essai des 15 premières secondes)
+# Ne descends pas (essai des 15 premières secondes)
 
 La nuit, Lina entend sa grand-mère l'appeler d'en bas. Une main la tire dans le placard : c'est sa vraie grand-mère. « Moi aussi… je l'ai entendue. »
 

@@ -5,7 +5,7 @@ from montage import vers
 BAS = 1560
 # (n = narrateur, p = personnage ; début ; fin ; hauteur ; texte, *mot* = rouge, / = retour à la ligne)
 # TikTok cache le haut (y < 260) et le bas (y > 1500) : tout le texte reste entre les deux
-T = [('p', .1, 1.98, 1440, 'Linaaa !/Viens *manger* !'), ('p', 2.15, 3.3, 1440, 'J’arrive, *mamie* !'), ('p', 4.4, 5.2, 1440, 'Descends *pas*.'), ('p', 5.25, 6.15, 1440, 'Mais… t’es/*en bas* ?'), ('p', 6.3, 7.85, 1440, 'Moi aussi…/je l’ai *entendue*.'), ('p', 7.95, 10.25, 1440, 'Lina…/viens voir *mamie*…'), ('p', 10.95, 11.88, 1440, '*Trouvée…*'), ('p', 13.1, 14.9, 1440, 'Eh ! C’est *MON*/foulard, ça !')]
+T = [('p', .1, 1.98, 1440, 'Linaaa !/Viens *manger* !'), ('p', 2.15, 3.3, 1440, 'J’arrive, *mamie* !'), ('p', 4.4, 5.2, 1440, 'Ne descends *pas* !'), ('p', 5.25, 6.15, 1440, 'Mais… t’es/*en bas* ?'), ('p', 6.3, 7.85, 1440, 'Moi aussi…/je l’ai *entendue*.'), ('p', 7.95, 10.25, 1440, 'Lina…/viens voir *mamie*…'), ('p', 10.95, 11.88, 1440, '*Trouvée…*'), ('p', 13.1, 14.9, 1440, 'Eh ! C’est *MON*/foulard, ça !')]
 CARTES = []
 TR = []
 CPT = []
