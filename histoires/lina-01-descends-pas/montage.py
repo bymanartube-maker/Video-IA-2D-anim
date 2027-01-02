@@ -1,2 +1,2 @@
-FIN = 15.0
+FIN = 62.5
 vers = lambda t: t
